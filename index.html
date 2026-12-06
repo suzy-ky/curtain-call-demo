@@ -351,21 +351,21 @@ const admissionMinimum=[33,33,33,32,startingAbility];
 const specialtyMinimum=45;
 const specialtyDiscussionLead=5;
 const specialtyAdmissionMinimum=[30,30,30,29,startingAbility];
-const dreamAwakeningGain=3;
+const dreamAwakeningGain=2;
 const dreamTrainingBonus=1;
-const festivalRehearsalGain=2;
-const extraPracticeGain=4;
+const festivalRehearsalGain=3;
+const extraPracticeGain=1;
 const latest = 115;
 const activities = [
-  ["观剧记笔记",[7,0,0,4,0],"你记下了三件事：她先看向搭档，停了一拍，才开口告别。合上本子时，你也记得朝让路的邻座点头道谢。"],
-  ["上声乐课",[0,19,0,0,0],"你在换气的地方画了一道小记号。再唱时，最后一个字的气息够用了，音也没有往下掉。"],
-  ["练芭蕾",[0,0,19,0,0],"你把重心慢慢移到支撑脚上。这一回，手指离开把杆片刻，镜子里的肩膀依旧平稳。"],
-  ["参加礼仪课",[0,0,0,18,0],"再走进房间时，你先站稳，看向老师，然后清楚地问好。起身后，你留了半拍，等她回应。"],
-  ["练习舞台仪表",[0,0,0,0,19],"你收好鬓发，放松肩膀，又往后退了几步。从观众席的距离看，眉眼更清楚了，站姿也舒展了些。"],
+  ["观剧记笔记",[8,0,0,4,0],"你记下了三件事：她先看向搭档，停了一拍，才开口告别。合上本子时，你也记得朝让路的邻座点头道谢。"],
+  ["上声乐课",[0,14,0,0,0],"你在换气的地方画了一道小记号。再唱时，最后一个字的气息够用了，音也没有往下掉。"],
+  ["练芭蕾",[0,0,14,0,0],"你把重心慢慢移到支撑脚上。这一回，手指离开把杆片刻，镜子里的肩膀依旧平稳。"],
+  ["参加礼仪课",[0,0,0,14,0],"再走进房间时，你先站稳，看向老师，然后清楚地问好。起身后，你留了半拍，等她回应。"],
+  ["练习舞台仪表",[0,0,0,0,14],"你收好鬓发，放松肩膀，又往后退了几步。从观众席的距离看，眉眼更清楚了，站姿也舒展了些。"],
   ["参加校园演出",[5,4,3,0,0],"你跟着伴奏走到台口，在标记旁站稳，把开场白送向最后一排。下台时，你已经记得从哪里起音、哪一拍迈步。"],
-  ["和朋友对戏",[14,0,0,5,0],"这次你等千夏把话说完才接戏。她忽然笑了：你刚刚那句，我真的想回答。你在台本上给这处留了一拍。"],
-  ["临摹节目单妆造",[0,0,0,4,7],"你把妆造画成了两张小图，分别标出近看和远看的轮廓。收工前，你洗净刷具，一样样放回原处。"],
-  ["加入合唱团",[0,11,0,4,0],"第二遍副歌，你听着邻座的尾音收声。两个人在同一个字上落稳，指挥的手还没放下，你们都忍住了换气。"],
+  ["和朋友对戏",[10,0,0,4,0],"这次你等千夏把话说完才接戏。她忽然笑了：你刚刚那句，我真的想回答。你在台本上给这处留了一拍。"],
+  ["临摹节目单妆造",[0,0,0,4,8],"你把妆造画成了两张小图，分别标出近看和远看的轮廓。收工前，你洗净刷具，一样样放回原处。"],
+  ["加入合唱团",[0,8,0,4,0],"第二遍副歌，你听着邻座的尾音收声。两个人在同一个字上落稳，指挥的手还没放下，你们都忍住了换气。"],
   ["练习日本舞踊",[0,0,8,4,0],"你先把重心送到前脚，再转身。老师这才把扇子递回来。你接过扇子，向她行礼，把刚才的步点又默数了一遍。"]
 ];
 const trainingScenes=[
@@ -985,8 +985,10 @@ function recordPracticeGains(gain){
   addGains(gain);
   player.stageGains=player.gains.map((value,index)=>value+(player.stageGains?.[index]??0));
 }
-function trainingGain(gain,dream){
-  return gain.map((value,index)=>value>0&&index===dream?value+dreamTrainingBonus:value);
+function trainingGain(gain,{age,attempts,dream}){
+  // Later courses leave room under the total cap through the final exam year.
+  const divisor=age===firstExamAge?1:attempts.length?2:5;
+  return gain.map((value,index)=>Math.ceil(value/divisor)+(value>0&&index===dream?dreamTrainingBonus:0));
 }
 function practiceStory(activity,count=0){
   const initial=trainingScenes[activity][2];
@@ -1141,9 +1143,9 @@ async function firstStage(){
   const p=player;
   const dialogue=showDialogueScene("侧幕外，有人在等","校园礼堂 · 开演前三分钟","auditorium");
   const alternatives=[
-    ["陪她把第一句说出来",[2,0,0,2,0],"你压低声音陪千夏念了一遍。走到台上时，她没有看观众，只看着你，把第一句完整地说了出来。","together"],
-    ["先上台，替她争取时间",[2,1,1,0,0],"你先上台，把前奏填成一段独白。千夏从侧幕走出来，比约定迟了一拍，但你给她留着位置。","solo"],
-    ["请老师把节目调到最后",[0,0,0,3,1],"老师把节目调到最后。你和千夏在空教室又排了一遍。等你们登台时，礼堂里已经有几排空座。","pause"]
+    ["陪她把第一句说出来",[3,0,0,2,0],"你压低声音陪千夏念了一遍。走到台上时，她没有看观众，只看着你，把第一句完整地说了出来。","together"],
+    ["先上台，替她争取时间",[3,1,1,0,0],"你先上台，把前奏填成一段独白。千夏从侧幕走出来，比约定迟了一拍，但你给她留着位置。","solo"],
+    ["请老师把节目调到最后",[0,0,0,3,2],"老师把节目调到最后。你和千夏在空教室又排了一遍。等你们登台时，礼堂里已经有几排空座。","pause"]
   ];
   const act=p.festivalAct??0;
   const practiced=stagePracticeMemories.reduce((best,[kind],index)=>{
@@ -1159,7 +1161,7 @@ async function firstStage(){
   ];
   const [worry,togetherLabel,togetherNote,soloLabel,soloNote]=variations[act];
   if(act!==0){
-    alternatives[0]=[togetherLabel,act===1?[0,2,0,2,0]:[0,0,2,2,0],togetherNote,"together"];
+    alternatives[0]=[togetherLabel,act===1?[0,3,0,2,0]:[0,0,3,2,0],togetherNote,"together"];
     alternatives[1]=[soloLabel,alternatives[1][1],soloNote,"solo"];
   }
   const lines=[
@@ -1614,7 +1616,7 @@ function render({practiceChange,performanceReveal=false,afterShow}={}){
     }
     controls.insertAdjacentHTML("beforeend",`<section>
     ${p.slots?`<h2>你想精进哪项能力？</h2><p>${trainingStage} · 还可安排 ${p.slots} 次练习</p>
-    <div class="actions">${activities.map(([name,gain],i)=>`<button data-action="${i}">${name}<br><small>${formatGains(availableGains(p,trainingGain(gain,p.dream)))||"巩固练习"}</small></button>`).join("")}</div>`:
+    <div class="actions">${activities.map(([name,gain],i)=>`<button data-action="${i}">${name}<br><small>${formatGains(availableGains(p,trainingGain(gain,p)))||"巩固练习"}</small></button>`).join("")}</div>`:
     `<p class="practice-feedback"><span>${trainingStage}</span>${gains||"巩固了已有的能力"}</p>${p.phase===2&&p.applied?"<p>愿书已提交。考试在 3 月举行。</p>":""}`}
     ${trainingNext}</section>`);
   }
@@ -1739,7 +1741,7 @@ game.addEventListener("click",event=>{
     p.practiceCounts[activity]=count+1;
     p.pendingActivity=undefined;
     p.completedActivity=activity;
-    recordPracticeGains(trainingGain(gain,p.dream));
+    recordPracticeGains(trainingGain(gain,p));
     practiceChange=p.gains;
     p.slots--;p.note=note;
   }else if(button.matches("[data-extra-practice]") && p.completedActivity!==undefined && !p.didExtraPractice){
