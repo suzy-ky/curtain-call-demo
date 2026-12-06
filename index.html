@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>落幕以前 · 第一章 · 前篇</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d5a7;--muted:#d0bfd8}*{box-sizing:border-box}body{margin:0;color:#fff2f7;font:16px/1.65 system-ui,sans-serif;background:radial-gradient(ellipse at 82% 0,#553568,transparent 48%),#160e25;min-height:100svh}main{max-width:900px;margin:auto;padding:28px clamp(16px,5vw,48px) 56px}header{color:var(--gold);letter-spacing:.18em;margin-bottom:24px}h1,h2{font-family:Georgia,SimSun,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(36px,7vw,72px);margin:12px 0}h2{font-size:28px}p{max-width:65ch}small,.muted{color:var(--muted)}section,.card{border:1px solid #b88faa55;background:#21142de8;padding:clamp(16px,4vw,32px);border-radius:12px;margin:16px 0}.grid,.actions,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.stats{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}.stat{padding:12px;background:#352340;border-radius:8px}.stat strong{display:block;color:var(--gold);font-size:26px}label{display:grid;gap:5px}button,input,select{font:inherit;color:inherit;background:#2d1b37;border:1px solid #ab8099;border-radius:6px;padding:9px 12px}input,select{min-width:0;width:100%}button{cursor:pointer}button:hover{background:#503052}button:disabled{opacity:.55;cursor:default}.primary{background:#efd1a3;color:#291522;border-color:#efd1a3}.primary:hover{background:#ffe6bc}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}a{color:var(--gold)}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.error{color:#ffd2b5}.curtain{position:fixed;inset:0;z-index:4;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;isolation:isolate;--pull:0%}.curtain::before,.curtain::after{content:'';position:absolute;top:0;bottom:0;width:50.3%;z-index:-1;background:linear-gradient(0deg,#240411,transparent 25%,#f47a8b36 75%,#25040c),repeating-linear-gradient(90deg,#410918 0%,#890e29 9%,#b02742 13%,#540a1c 22%);border-bottom:8px double #d7a463;transition:transform .8s ease-in-out}.curtain::before{left:0;transform:translateX(calc(-1 * var(--pull)))}.curtain::after{right:0;transform:translateX(var(--pull))}.curtain.dragging::before,.curtain.dragging::after{transition:none}.curtain.open{--pull:105%;pointer-events:none}.titleplate{text-align:center;text-shadow:0 3px 16px #280411;padding:24px}.titleplate h1{color:var(--gold);font-size:clamp(52px,12vw,128px)}.curtain.open .titleplate{opacity:0;transition:opacity .3s}.sparkle{color:var(--gold);letter-spacing:.35em}meter{width:100%;height:10px}@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important}}
+
+.scene-art{position:relative;overflow:hidden;isolation:isolate;display:grid;align-items:end;min-height:210px;border:1px solid #e4b8dd55;border-radius:12px;margin:16px 0;background:radial-gradient(ellipse at 75% 15%,#edc9dd 0%,#885486 27%,#1b1539 80%)}.scene-art canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.scene-art p{padding:12px 18px;margin:0;color:#fff4ef;text-shadow:0 2px 7px #17091f}.scene-art::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 48%,#150d25dc)}.talent-board{display:grid;gap:20px;align-items:center;grid-template-columns:minmax(0,1fr) minmax(240px,.85fr)}.sliders{display:grid;gap:9px}.slider-row{display:grid;grid-template-columns:1fr auto;align-items:center}.slider-row input{grid-column:1/-1;padding:0;accent-color:#edc49f}.radar{width:100%;display:block}.cue{overflow:hidden;position:relative}.cue.playing .scene-art{animation:stage-reveal 1.3s ease both}.cue.playing .scene-art::before{content:'';position:absolute;inset:0;background:conic-gradient(from 150deg at 50% 0,transparent 0deg,#ffedc49c 22deg,transparent 60deg);animation:spotlight 1.5s ease both;mix-blend-mode:screen;pointer-events:none}@keyframes stage-reveal{from{filter:brightness(.25);transform:scale(.97)}to{filter:brightness(1);transform:scale(1)}}@keyframes spotlight{from{opacity:0;transform:translateX(-18%)}to{opacity:1;transform:translateX(0)}}@media(max-width:660px){.talent-board{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.cue.playing *,.cue.playing *::before{animation:none!important}}
+
+body{background:#10091d}main{max-width:1250px;min-height:100svh;display:flex;flex-direction:column;padding-bottom:22px}header{text-shadow:0 0 18px #11061f}#game{flex:1;display:flex;flex-direction:column;justify-content:flex-end}#game h1{text-shadow:0 3px 30px #180a2c}#game>section,.cue{background:linear-gradient(135deg,#221131db,#241a39a8);border-color:#dfc0e452;box-shadow:0 14px 50px #0c051c70;padding:clamp(14px,3vw,24px)}.scene-art{position:fixed;inset:0;margin:0;min-height:0;border:0;border-radius:0;pointer-events:none;z-index:-1;background:#1c1234}.scene-art canvas{z-index:0;object-fit:cover}.scene-art::after{z-index:1;background:linear-gradient(#180d2877,transparent 27%,#180d2833 50%,#140b25ef)}.scene-art p{position:absolute;top:43px;right:clamp(16px,5vw,48px);z-index:2;color:#f9dded;letter-spacing:.12em;font-size:14px}.talent-board{grid-template-columns:minmax(0,1fr) minmax(120px,260px)}.sliders{gap:5px}.cue{min-height:63svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end}.cue.playing .scene-art{animation:none}.cue.playing .scene-art canvas{animation:stage-reveal 1.6s ease both}.cue.playing .scene-art::before{z-index:2}.actions button{background:#392643d9}.actions button:hover,.controls button:hover{box-shadow:0 0 22px #d7b4f050}
+@media(max-width:660px){.talent-board{grid-template-columns:minmax(0,1fr) minmax(105px,39%)}}
+
+
+:root{--valance-height:clamp(72px,17svh,180px);--curtain-art:url("curtain.jpg")}
+.curtain{--rail:calc(var(--valance-height) * .72)}
+.curtain::before,.curtain::after{top:var(--rail);width:50.12%;border:0;background-image:var(--curtain-art);background-repeat:no-repeat;background-size:200% 128%;transition:transform 1.25s cubic-bezier(.5,.02,.19,1);will-change:transform}
+.curtain::before{background-position:left bottom}
+.curtain::after{background-position:right bottom}
+.curtain.dragging::before,.curtain.dragging::after{transition:none}
+.valance{position:fixed;z-index:5;inset:0 0 auto;height:var(--valance-height);pointer-events:none;filter:drop-shadow(0 8px 10px #1604098c)}
+.valance-fabric{display:block;width:100%;height:100%;background:var(--curtain-art) center top/100% 464% no-repeat;clip-path:url(#valance-cut)}
+.titleplate{width:min(94vw,900px);padding:24px 12px 12px;text-shadow:0 3px 24px #170006,0 1px 1px #2a030d}
+.titleplate h1{margin:.14em 0 .22em;color:#f9dfac;font-size:clamp(48px,10vw,115px);letter-spacing:.1em;padding-left:.1em}
+.titleplate p{max-width:none;margin:0}
+.titleplate .chapter-label{color:#eed0b2;font-size:clamp(.9rem,2vw,1.1rem);letter-spacing:.33em}
+.titleplate .sparkle{color:#eed098;font-size:1rem;letter-spacing:.16em}
+.titleplate .open-control{margin-top:32px;border:1px solid #d7ac74;border-radius:999px;padding:9px 29px;color:#ffe1b1;background:#2e0914c9;box-shadow:0 4px 24px #16040c70;text-align:center;letter-spacing:.14em}
+.titleplate .open-control:hover{background:#611826}
+
+main{margin-top:var(--valance-height);min-height:0;height:calc(100svh - var(--valance-height));overflow-y:auto;scrollbar-width:thin}
+#game{flex:1 0 auto}
+.scene-art p{top:var(--valance-height)}
+
+@media(prefers-reduced-motion:reduce){.curtain::before,.curtain::after,.curtain.open .titleplate{transition:none}}
+
+body[data-stage-art="takarazuka"] .valance{visibility:hidden}
+body:has(#curtain:not(.open)) .valance{visibility:visible}
+.scene-art[data-scene="takarazuka"]{background:#170f25 url("stage-garden-v2.png") center top/cover no-repeat}
+.scene-art[data-scene="takarazuka"]::after{background:linear-gradient(180deg,transparent 48%,#100a1e44 76%,#100a1eac)}
+
+body{isolation:isolate}
+.scene-art{z-index:-2}
+.stage-frame{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("open-stage.jpg") center top/100% 100% no-repeat;clip-path:url(#open-stage-cut)}
+body:has(#curtain.open) .stage-frame{display:block}
+body:has(#curtain.open) .valance{visibility:hidden}
+
+
+:root{--stage-grade:saturate(.88) sepia(.05) hue-rotate(-5deg) brightness(.98)}
+.stage-frame,.valance-fabric,.curtain::before,.curtain::after{filter:var(--stage-grade)}
+
+html,body{height:100%;overflow:hidden}
+body{display:flow-root;margin:0}
+main{height:calc(100dvh - var(--valance-height));overscroll-behavior:contain;scrollbar-gutter:stable}
+.stage-frame{z-index:2}
+.chapter-transition{z-index:4}
+.chapter-transition[hidden]{display:none}
+.chapter-transition .titleplate{opacity:0;transition:opacity .35s ease}
+.chapter-transition.generating .titleplate{opacity:1}
+.chapter-transition .sparkle{margin-bottom:13px}
+.chapter-transition .generation-label{font-family:Georgia,SimSun,serif;font-size:clamp(26px,5vw,54px);color:#f9dfac;letter-spacing:.14em}
+.chapter-transition.generating .sparkle{animation:curtain-loader .9s ease-in-out infinite alternate}
+@keyframes curtain-loader{from{opacity:.45;transform:scale(.88)}to{opacity:1;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.chapter-transition .titleplate{transition:none}.chapter-transition.generating .sparkle{animation:none}}
+
+/* Story scenes use the stage itself as the layout. The form keeps its panel. */
+main.story-mode{padding-top:0}
+main:has(#scene-heading:not([hidden]))>header{position:fixed;z-index:3;inset:0 0 auto;height:var(--valance-height);display:grid;place-items:center;text-align:center;pointer-events:none;letter-spacing:normal;isolation:isolate}
+main:has(#scene-heading:not([hidden]))>header::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 32% 48% at 50% 49%,#280811ee 0%,#280811cb 53%,transparent 100%)}
+main:has(#scene-heading:not([hidden]))>header>span{display:none}
+#scene-heading[hidden]{display:none}
+#scene-heading .chapter-number{display:block;color:#f3d3a4;font-size:clamp(.75rem,1.5vw,.95rem);letter-spacing:.24em;line-height:1.3;margin-bottom:4px}
+#scene-heading h1{color:#fff3da;font-size:clamp(1.2rem,3.6vw,2.2rem);line-height:1.15;margin:0;padding:0 12px;text-shadow:0 2px 9px #1c040a,0 0 4px #1c040a}
+.story-mode #game>section,.story-mode #game .cue,.story-mode #game details{background:none;border:0;border-radius:0;box-shadow:none;padding:0;backdrop-filter:none}
+.story-mode #game .cue{min-height:0;margin-bottom:clamp(18px,5svh,45px)}
+.story-mode #game .cue>p,.story-mode #game>p,.story-mode #game>section>p,.story-mode #game h2,.story-mode #game details,.story-mode #game>ul{color:#fff6f5;text-shadow:0 2px 6px #080410,0 0 12px #13061f}
+.story-mode #game{padding-inline:clamp(8px,3vw,42px)}
+.story-mode #game>section:not(.cue){margin:4px 0 14px}
+.story-mode #game>section:not(.cue) h2{font-size:1.2rem;margin:10px 0}
+
+.story-mode .scene-art p{top:calc(var(--valance-height) + 8px);left:50%;right:auto;transform:translateX(-50%);text-align:center;width:max-content;max-width:80vw}
+.story-mode .scene-art::after{background:linear-gradient(transparent 34%,#10091c19 53%,#10091c9e 76%,#10091cd9)}
+
+/* The two first-encounter routes use separate images and motion treatments. */
+.scene-art[data-feature]{background:#100d18}
+.scene-art[data-feature] canvas,.cue.playing .scene-art[data-feature]::before{display:none}
+.feature-picture{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.feature-picture--live-show{background:url("stage-live-v2.png") 53% 50%/cover no-repeat}
+.feature-picture--recording{inset:50% auto auto 50%;width:min(100vw,183.333svh);aspect-ratio:11/6;transform:translate(-50%,-50%);background:url("stage-recording-v2.png") center/100% 100% no-repeat}
+.feature-motion{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.feature-motion--live-show{background:radial-gradient(ellipse at 60% 50%,#ffdf9e52 0%,#f7b9fa19 33%,transparent 62%);mix-blend-mode:screen;animation:live-light 3.5s ease-out both}
+.feature-motion--recording{inset:11.2% 19% 22.2%;background:linear-gradient(175deg,#100917 18%,#20152e 65%,#100917);animation:screen-wake 1.65s ease-out both}
+.feature-picture--live-show.is-animated{animation:live-push 5.4s cubic-bezier(.23,.65,.23,1) both}
+.feature-petal{position:absolute;top:-4%;left:var(--petal-x);width:var(--petal-size);aspect-ratio:1.75;border-radius:12% 88% 20% 86%;background:linear-gradient(135deg,#ffe2e8,#d45c83);box-shadow:0 0 8px #ffc3c84f;opacity:0;animation:live-petal var(--petal-time) var(--petal-delay) ease-out both}
+@keyframes live-push{from{transform:scale(1);filter:brightness(.56)}to{transform:scale(1.045);filter:brightness(1)}}
+@keyframes live-light{0%{opacity:0;transform:translate(-8%,-5%)}45%{opacity:.95}100%{opacity:.26;transform:translate(5%,0)}}
+@keyframes live-petal{0%{opacity:0;transform:translate3d(0,0,0) rotate(20deg)}16%{opacity:.75}82%{opacity:.54}100%{opacity:0;transform:translate3d(var(--petal-drift),77svh,0) rotate(260deg)}}
+@keyframes screen-wake{0%,15%{opacity:1}55%{opacity:.28}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.feature-picture--live-show.is-animated{animation:none}.feature-motion,.feature-petal{display:none}}
+
+
+.feature-picture--atlas{--atlas-row-step:50%;--atlas-image-height:300%;inset:50% auto auto 50%;width:max(100vw,225svh);height:max(100svh,44.444vw);transform:translate(-50%,-50%)}
+.feature-picture--atlas::before{content:"";position:absolute;inset:0;background:var(--atlas-art) calc(var(--cell-x) * 100%) calc(var(--cell-y) * var(--atlas-row-step))/200% var(--atlas-image-height) no-repeat}
+
+.feature-picture--locations{--atlas-art:url("stage-locations-v2.png")}
+.feature-picture--training{--atlas-art:url("stage-training-v2.png")}
+.feature-picture--home{--atlas-art:url("stage-home-and-post.png");--atlas-row-step:100%;--atlas-image-height:200%;width:max(100vw,178svh);height:max(100svh,56.28vw)}
+.feature-picture--postureStudio{background:url("stage-posture-studio.png") center/cover no-repeat}
+.feature-picture--examGate{background:url("stage-exam-gate.png") 48% center/cover no-repeat}
+.scene-art{--scene-glow:#ffd8ad;--scene-grade:brightness(1.05) saturate(.97) contrast(.98);filter:var(--scene-grade)}
+.scene-art[data-feature="dance"],.scene-art[data-feature="auditorium"],.scene-art:has(.feature-picture--atlas){--scene-grade:brightness(1.045) saturate(.94) contrast(.96)}
+.story-mode .scene-art[data-feature]::after{background:linear-gradient(transparent 46%,#17101f48 72%,#130d1ebc)}
+.story-mode #game{padding-inline:clamp(16px,8vw,108px)}
+
+
+.story-mode #game .training-controls{margin-bottom:clamp(14px,4svh,36px)}
+.scene-art[data-training-motion] .feature-picture{animation:training-focus .95s ease-out both}
+.scene-art[data-training-motion]::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 47%,var(--scene-glow),transparent 65%);mix-blend-mode:screen;animation:training-light .95s ease-out both}
+.scene-art[data-training-motion="voice"]{--scene-glow:#f2c1e8}
+.scene-art[data-training-motion="dance"]{--scene-glow:#c2d1ff}
+.scene-art[data-training-motion="stage"]{--scene-glow:#ffdf9a}
+.scene-art[data-training-motion="dance"] .feature-picture{animation-name:training-glide}
+@keyframes training-focus{from{transform:scale(1.024);filter:brightness(.94)}to{transform:scale(1);filter:brightness(1)}}
+@keyframes training-glide{from{transform:translateX(-.8%) scale(1.025)}to{transform:translateX(0) scale(1)}}
+@keyframes training-light{0%,100%{opacity:0}43%{opacity:.28}}
+.scene-art[data-training-motion] .feature-picture--atlas{animation:none}
+.scene-art[data-training-motion] .feature-picture--atlas::before{animation:training-focus .95s ease-out both}
+.scene-art[data-training-motion="dance"] .feature-picture--atlas::before{animation-name:training-glide}
+@media(prefers-reduced-motion:reduce){.scene-art[data-training-motion] .feature-picture--atlas::before{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.scene-art[data-training-motion] .feature-picture,.scene-art[data-training-motion]::before{animation:none!important}}
+
+.scene-dialogue{inline-size:min(100%,46rem);block-size:min(38svh,21rem);padding:4px 9px 10px 3px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#c3a3a1 #1d142840;color:#fff7f2;text-shadow:0 2px 5px #10091a,0 0 10px #150b22}
+.scene-dialogue:focus{outline:none}
+.scene-dialogue p{max-width:none;margin:0 0 .68em;line-height:1.7;white-space:pre-line}
+.scene-dialogue .controls{gap:7px 10px;margin:0 0 12px}
+.scene-dialogue :is(.controls,.actions,.story-actions)>button{text-align:left;padding:7px 13px;min-block-size:42px;max-inline-size:100%;overflow-wrap:anywhere}
+.scene-dialogue .story-actions[hidden]{display:none}
+.story-mode .scene-dialogue .story-actions section{background:none;border:0;border-radius:0;padding:0;margin:0 0 14px}
+.scene-dialogue .story-actions .actions{margin-bottom:12px}
+.scene-dialogue .growth-controls{justify-content:center}
+#student-card-trigger{position:fixed;top:calc(var(--valance-height) + 12px);right:clamp(12px,7vw,100px);z-index:3;min-height:42px;padding:6px 13px;border:1px solid #e8c698b3;border-radius:20px;background:#321628ee;color:#ffe6c3;box-shadow:0 3px 12px #160d22a6}
+#student-card-trigger:hover{background:#552c42}
+#student-card{position:fixed;inset:calc(var(--valance-height) + 60px) clamp(12px,7vw,100px) auto auto;margin:0;inline-size:min(84vw,23rem);max-block-size:calc(100dvh - var(--valance-height) - 76px);overflow-y:auto;padding:18px 20px;color:#fff0f8;background:radial-gradient(ellipse at 4% 0%,#f6c3e843,transparent 58%),linear-gradient(155deg,#52324983,#21152dba 66%,#3d31528f);backdrop-filter:blur(13px);border:1px solid #f4cce686;border-radius:20px;box-shadow:0 12px 35px #130a2270,inset 0 0 22px #ecbbdf1b;scrollbar-width:thin;scrollbar-color:#ddb9d0ae transparent;text-shadow:0 1px 4px #221226b0}
+#student-card::backdrop{background:#130c2524}
+.student-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.student-card-heading h2{font-size:1.45rem;margin:0;color:#ffe2f1;letter-spacing:.12em;text-shadow:0 0 14px #efb6ef6b}
+.student-card-heading button{background:#f2bfdf20;border-color:#f4cfe878;border-radius:999px;padding:5px 12px}
+#student-profile,#student-aspiration,#student-gains{margin:12px 0;font-size:.9rem}
+#student-profile{display:grid;gap:3px;padding:8px 12px;background:#160f2417;border:1px solid #eec2e32e;border-radius:10px}
+#student-profile div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px}
+#student-profile dt{color:#f4c7e0}
+#student-profile dd{margin:0;overflow-wrap:anywhere}
+#student-card .radar{max-width:225px;margin:0 auto;filter:drop-shadow(0 0 9px #cc9ff36b)}
+#student-card table{width:100%;border-collapse:collapse;font-size:.9rem}
+#student-card th,#student-card td{padding:4px 0;border-bottom:1px solid #e5bdae26;text-align:right}
+#student-card th:first-child{text-align:left}
+#character{--talent-pink:#f3bddb}
+#character>.grid :is(input,select){box-sizing:border-box;inline-size:100%;min-inline-size:0;block-size:2.85rem;padding-block:0;line-height:1.35}
+#character .slider-row input{accent-color:var(--talent-pink)}
+#character>button.primary{display:block;margin-inline:auto;padding-inline:24px;color:#2d1429;background:color-mix(in srgb,var(--talent-pink) 82%,transparent);border-color:color-mix(in srgb,#ffe5f2 40%,transparent)}
+#character>button.primary:hover{background:var(--talent-pink)}
+#game>.character-sheet{position:relative;z-index:3;isolation:isolate;align-self:center;inline-size:min(84%,46rem);background:#f4dce624;border:1px solid #f8e4f081;border-radius:14px;color:#302036;box-shadow:0 10px 36px #130b233e}
+@media(max-width:540px){#game>.character-sheet{inline-size:95%}}
+.character-sheet::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url("character-paper.png") center bottom/cover no-repeat;opacity:.58;pointer-events:none}
+.character-sheet .muted{color:#44324e}
+.character-sheet .error{color:#6d1433}
+.character-sheet .grid :is(input,select){color-scheme:light;color:#302036;background:#fff7fbb8;border-color:#7050718a}
+.character-sheet .grid input[aria-invalid="true"]{border-color:#9d3053}
+.character-sheet .grid input::placeholder{color:#624d69}
+.character-sheet .grid select:disabled{color:#57465e;opacity:.72}
+#stage-sound{position:fixed;z-index:6;top:8px;right:clamp(8px,3vw,28px);inline-size:42px;block-size:42px;display:grid;place-items:center;padding:0;border-color:#e8c69880;border-radius:50%;background:#271725cc;color:#ffe6c3}
+#stage-sound:hover,#stage-sound[aria-pressed="true"]{border-color:#f5d19b;background:#47283b}
+#stage-sound[aria-pressed="false"] .sound-waves,#stage-sound[aria-pressed="true"] .sound-muted{display:none}
+
+#curtain:not(.open){--pull:var(--drag-pull,0%)}
+.curtain-seam{position:absolute;inset:var(--rail) auto 0 50%;width:3px;transform:translateX(-50%);opacity:0;pointer-events:none;background:#ffdfa1;box-shadow:0 0 12px 4px #ffbf69a6;transition:opacity .15s ease}
+.curtain.drag-ready .curtain-seam{opacity:1}
+#curtain.rebounding::before,#curtain.rebounding::after{transition-duration:.35s}
+.scene-art.scene-outgoing{z-index:-1}
+#dialogue-hint{display:none;position:fixed;z-index:3;inset:auto 0 max(9px,env(safe-area-inset-bottom));margin:0 auto;inline-size:max-content;padding:3px 13px;color:#f2dcec;background:#20172bdd;border:1px solid #dfc6e23d;border-radius:999px;font-size:.78rem;pointer-events:none}
+main:has(.scene-dialogue.is-writing) #dialogue-hint{display:block}
+.scene-dialogue button:enabled:active{transform:translateY(1px) scale(.98)}
+.scene-dialogue .practice-feedback{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;color:#fff1e7;font-size:.9rem}
+.practice-feedback .gain-chip{display:inline-block;padding:2px 10px;border:1px solid #d9c8e588;border-radius:999px;background:linear-gradient(115deg,#2b2c51,#4b2844);color:#f5dbef;font-variant-numeric:tabular-nums;text-shadow:none}
+.gain-chip b{margin-inline-start:2px;color:#d0e7ff;font-size:1.08em}
+.practice-feedback[role="status"] .gain-chip{animation:practice-gain .32s var(--gain-delay,0ms) ease-out both}
+@keyframes practice-gain{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.scene-art.first-stage-light .feature-picture--atlas::before{animation:first-stage-light 1s ease-out both}
+.scene-art.first-stage-light::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#ffe0a25c,transparent 54%);mix-blend-mode:screen;animation:first-stage-spot 1s ease-out both}
+@keyframes first-stage-light{0%,30%{filter:brightness(.38)}100%{filter:brightness(1)}}
+@keyframes first-stage-spot{0%,30%{opacity:0}75%{opacity:1}100%{opacity:.4}}
+.stage-result-petals{z-index:2}
+.stage-result-petals .feature-petal{animation:none}
+.scene-dialogue:has(> p:not(:empty)) ~ .scene-art .stage-result-petals .feature-petal{animation:live-petal var(--petal-time) var(--petal-delay) ease-out both}
+@media(prefers-reduced-motion:reduce){
+  .practice-feedback strong,.scene-art.first-stage-light .feature-picture--atlas::before,.scene-art.first-stage-light::before{animation:none}
+  .scene-art.first-stage-light::before,.stage-result-petals{display:none}
+  .scene-dialogue button:enabled:active{transform:none}
+}
+.scene-dialogue.exam-results{block-size:min(54svh,28rem);margin-inline:auto;overflow-x:hidden}
+.exam-results .exam-ticket{text-align:center;color:#fff0d4;font-size:.9rem;letter-spacing:.09em}
+.exam-ticket strong,.exam-board-numbers{font-variant-numeric:tabular-nums}
+.exam-board{position:relative;isolation:isolate;max-inline-size:29rem;margin:0 auto 14px;border:5px solid #533033;border-radius:10px;padding:9px;background:#886051;box-shadow:0 8px 18px #140b16a6,inset 0 0 10px #442225;perspective:700px}
+.exam-board-paper{position:relative;display:grid;align-content:center;gap:5px;min-block-size:9rem;padding:12px;text-align:center;background:radial-gradient(ellipse at top,#fff6df,#ecdbbd);color:#3f292d;text-shadow:none;box-shadow:inset 0 0 16px #96735140}
+.exam-board-paper::before,.exam-board-paper::after{content:"";position:absolute;top:6px;block-size:5px;inline-size:5px;border-radius:50%;background:#a47351;box-shadow:0 1px 3px #69402975}
+.exam-board-paper::before{left:8px}.exam-board-paper::after{right:8px}
+.exam-board-label{font-family:Georgia,SimSun,serif;font-size:1.12rem;letter-spacing:.16em}
+.exam-board-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.2em,1fr));gap:4px 6px;list-style:none;margin:0;padding:6px 0;border-block:1px solid #905b473e}
+.exam-board-numbers li{padding:1px 3px;letter-spacing:.08em}
+.exam-board-numbers .own-number{background:#f8e8b3;outline:1px solid #91602c;color:#65391e;font-weight:700;border-radius:4px}
+.exam-results .exam-verdict{margin:0;font-weight:650;line-height:1.45}
+.exam-results .exam-practice-tip{color:#f9e1b9;font-size:.92rem}
+.exam-board-leaf{position:absolute;z-index:1;inset-inline:0;block-size:50%;background:linear-gradient(120deg,#6f3644,#43212f 65%,#55303a);border:1px solid #ba926b;box-shadow:inset 0 0 0 4px #422430,inset 0 0 0 5px #be92696b;pointer-events:none;transition:transform .78s cubic-bezier(.22,.7,.24,1),opacity .3s ease .42s}
+.exam-board-leaf.top{inset-block-start:0;border-radius:5px 5px 0 0;transform-origin:top}
+.exam-board-leaf.bottom{inset-block-end:0;border-radius:0 0 5px 5px;transform-origin:bottom;transition-delay:55ms,.48s}
+.exam-board.is-open .top{transform:rotateX(106deg);opacity:0}
+.exam-board.is-open .bottom{transform:rotateX(-106deg);opacity:0}
+.exam-board.is-open .exam-board-paper{animation:exam-paper-light .7s ease-out both}
+.exam-board.exam-online{border:1px solid #9184ad;background:#eeeaf4;box-shadow:0 8px 18px #140b1666}
+.exam-online .exam-board-paper{background:#fff;color:#292239;box-shadow:none}
+.exam-online .exam-board-paper::before,.exam-online .exam-board-paper::after{display:none}
+.exam-board.exam-online .exam-board-open{color:#292239;background:#f4f1f8;text-shadow:none}
+.exam-board.exam-online .exam-board-open:hover,.exam-board.exam-online .exam-board-open:focus-visible{background:#e7e0f1}
+.exam-online .exam-board-open span{background:#4d3b65;color:#fff;border-color:#4d3b65}
+@keyframes exam-paper-light{0%,28%{filter:brightness(.65)}100%{filter:brightness(1)}}
+.exam-board .exam-board-open{position:absolute;z-index:2;inset:0;inline-size:100%;display:grid;align-content:center;justify-items:center;gap:13px;color:#fff0d4;background:transparent;border:0;border-radius:5px;text-shadow:0 2px 5px #29101c}
+.exam-board .exam-board-open:hover,.exam-board .exam-board-open:focus-visible{background:#ffda9b13}
+.exam-board-open strong{font-family:Georgia,SimSun,serif;font-size:1.22rem;letter-spacing:.22em}
+.exam-board-open span{border:1px solid #dfb882a0;border-radius:999px;padding:3px 14px;background:#381c2ac9;letter-spacing:.06em;font-size:.82rem}
+@media(prefers-reduced-motion:reduce){.exam-board.is-open .exam-board-paper{animation:none}}
+
+:root{
+  --action-text:linear-gradient(105deg,#dbe9ff,#ffe0ed);
+  --action-fill:linear-gradient(112deg,#28243ecc,#482a42d9);
+  --action-hover:linear-gradient(112deg,#363958f5,#603653f0);
+}
+.scene-dialogue :is(.controls,.actions,.story-actions)>button,.exam-board .exam-board-open span{
+  border:1px solid #e4bfd293;border-radius:11px;background:var(--action-fill);color:#f4e7fa;text-shadow:none;
+  box-shadow:inset 0 1px #fff3f822,0 3px 10px #150e2052;transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.exam-board .exam-board-open span{border-radius:999px}
+.scene-dialogue :is(.controls,.actions,.story-actions)>button{--action-fill:none;--action-hover:none;filter:drop-shadow(0 1px 2px #160a20);box-shadow:none;font-weight:700}
+.scene-dialogue .actions button small{color:#e4d4ea;text-shadow:0 1px 3px #160a20}
+.scene-dialogue :is(.controls,.actions,.story-actions)>button:where(:hover,:focus-visible):enabled,.exam-board .exam-board-open:where(:hover,:focus-visible) span{
+  --action-fill:var(--action-hover);border-color:#f5d9eb;box-shadow:inset 0 1px #fff3f838,0 4px 15px #180e265c;
+}
+@supports(background-clip:text){
+  .scene-dialogue :is(.controls,.actions,.story-actions)>button,.exam-board .exam-board-open span{
+    background-image:var(--action-text),var(--action-fill);background-clip:text,padding-box;color:transparent;
+  }
+}
+@media(forced-colors:active){
+  .scene-dialogue :is(.controls,.actions,.story-actions)>button,.exam-board .exam-board-open span{background:ButtonFace;color:ButtonText;border-color:ButtonText}
+}
+</style></head>
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="valance-cut" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.99C.94 1 .904 .987 .873 .835C.853 .735 .845 .745 .826 .773C.806 .80 .793 .733 .771 .784C.735 .873 .718 .823 .694 .774C.682 .748 .674 .793 .656 .748C.629 .705 .608 .853 .56 .883C.536 .896 .515 .896 .5 .896C.485 .896 .464 .896 .44 .883C.392 .853 .371 .705 .344 .748C.326 .793 .318 .748 .306 .774C.282 .823 .265 .873 .229 .784C.207 .733 .194 .80 .174 .773C.155 .745 .147 .735 .127 .835C.096 .987 .06 1 0 .99Z"/></clipPath><clipPath id="open-stage-cut" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.876C.978 .865 .951 .864 .934 .846C.93 .79 .936 .735 .943 .682C.952 .595 .966 .52 .976 .481C.965 .456 .948 .438 .932 .411C.913 .379 .898 .339 .882 .288C.879 .283 .873 .277 .868 .274C.841 .291 .816 .291 .792 .281C.745 .263 .715 .23 .695 .196C.683 .178 .672 .154 .661 .132C.637 .13 .612 .149 .586 .156C.533 .168 .48 .164 .432 .157C.4 .153 .366 .142 .334 .131C.319 .157 .306 .179 .287 .204C.265 .237 .237 .262 .214 .276C.187 .291 .158 .288 .139 .276C.132 .28 .126 .293 .118 .309C.099 .348 .078 .39 .057 .417C.042 .441 .032 .457 .026 .48C.034 .528 .045 .589 .054 .652C.062 .719 .07 .779 .069 .831C.065 .86 .045 .872 0 .874Z"/></clipPath></defs></svg><div class="valance" aria-hidden="true"><span class="valance-fabric"></span></div>
+<div class="stage-frame" aria-hidden="true"></div><div class="curtain" id="curtain"><span class="curtain-seam" aria-hidden="true"></span><div class="titleplate"><p class="sparkle" aria-hidden="true">✦</p><h1>落幕以前</h1><p class="chapter-label">第一章 · 前篇</p><button type="button" id="open" class="open-control">拉开帷幕</button></div></div>
+<button type="button" id="stage-sound" aria-label="游戏声音" aria-pressed="false" title="开启声音"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="sound-muted" d="m16 10 4 4m0-4-4 4"/></svg></button>
+<!-- すみれの花咲く頃 — melody by Franz Doelle (1928), instrumental arrangement for this demo. -->
+<audio id="stage-bgm" preload="none" loop src="sumire-piano.wav"></audio>
+<div id="chapter-curtain" class="curtain chapter-transition open" hidden><div class="titleplate"><p class="sparkle" aria-hidden="true">✦</p><p id="generation-status" class="generation-label" role="status"></p></div></div><main id="main" inert><header><span>落幕以前 · 第一章 · 前篇</span><div id="scene-heading" hidden></div></header><button id="student-card-trigger" type="button" aria-haspopup="dialog" aria-controls="student-card" hidden>生徒卡</button><div id="game"></div><p id="dialogue-hint">点击空白处快进</p></main>
+<dialog id="student-card" aria-labelledby="student-card-title">
+  <div class="student-card-heading"><h2 id="student-card-title">生徒卡</h2><form method="dialog"><button type="submit" autofocus>关闭</button></form></div>
+  <dl id="student-profile">
+    <div><dt>姓名：</dt><dd id="student-name"></dd></div>
+    <div><dt>国籍：</dt><dd id="student-country"></dd></div>
+    <div><dt>年龄：</dt><dd id="student-age"></dd></div>
+  </dl>
+  <p id="student-aspiration" hidden></p>
+  <canvas id="student-radar" class="radar" width="320" height="240" role="img"></canvas>
+  <table><thead><tr><th scope="col">能力</th><th scope="col">当前</th></tr></thead><tbody id="student-scores"></tbody></table>
+  <p id="student-gains" hidden></p>
+</dialog>
+<script>
+const audioButton=document.getElementById("stage-sound");
+const backgroundMusic=document.getElementById("stage-bgm");
+backgroundMusic.volume=.23;
+const AudioEngine=window.AudioContext||window.webkitAudioContext;
+let audioEnabled=true;
+let audioContext, audioOutput, stageNoise;
+try{audioEnabled=localStorage.getItem("curtain-call-stage-sound")!=="off";}catch{}
+
+function updateAudioButton(){
+  audioButton.title=audioEnabled?"关闭声音":"开启声音";
+  audioButton.setAttribute("aria-pressed",String(audioEnabled));
+  if(audioOutput)audioOutput.gain.setTargetAtTime(audioEnabled ? .65 : 0,audioContext.currentTime,.02);
+}
+function syncBackgroundMusic(){
+  if(!audioEnabled){backgroundMusic.pause();return;}
+  if(backgroundMusic.paused&&!backgroundMusic.error)void backgroundMusic.play().catch(()=>{});
+}
+async function enableAudioContext(){
+  if(!AudioEngine||!audioEnabled)return false;
+  try{
+    if(!audioContext){
+      audioContext=new AudioEngine();
+      audioOutput=audioContext.createGain();
+      audioOutput.gain.value=audioEnabled ? .65 : 0;
+      audioOutput.connect(audioContext.destination);
+      stageNoise=audioContext.createBuffer(1,Math.ceil(audioContext.sampleRate*1.6),audioContext.sampleRate);
+      const samples=stageNoise.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    }
+    if(audioContext.state!=="running")await audioContext.resume();
+    return audioEnabled;
+  }catch{return false;}
+}
+updateAudioButton();
+audioButton.addEventListener("click",()=>{
+  audioEnabled=!audioEnabled;
+  updateAudioButton();
+  try{localStorage.setItem("curtain-call-stage-sound",audioEnabled?"on":"off");}catch{}
+  syncBackgroundMusic();
+  if(audioEnabled)void enableAudioContext();
+});
+async function playStageSound(cue){
+  if(!await enableAudioContext())return;
+  const now=audioContext.currentTime;
+  const addNoise=(offset,duration,frequency,volume,attack)=>{
+    const start=now+offset;
+    const source=audioContext.createBufferSource();
+    source.buffer=stageNoise;
+    const filter=audioContext.createBiquadFilter();
+    filter.type="lowpass";
+    filter.frequency.value=frequency;
+    const envelope=audioContext.createGain();
+    envelope.gain.setValueAtTime(0,start);
+    envelope.gain.linearRampToValueAtTime(volume,start+attack);
+    envelope.gain.exponentialRampToValueAtTime(.0002,start+duration);
+    source.connect(filter).connect(envelope).connect(audioOutput);
+    source.start(start);
+    source.stop(start+duration);
+  };
+  if(cue==="curtain")addNoise(0,.85,850,.09,.18);
+  if(cue==="notice"){
+    addNoise(0,.24,1450,.045,.03);
+    addNoise(.12,.3,920,.04,.07);
+  }
+  if(cue==="stage")addNoise(0,1.4,420,.14,.06);
+  if(cue==="steps"){
+    addNoise(0,.13,920,.15,.012);
+    addNoise(.26,.15,680,.13,.014);
+  }
+}
+
+const labels = ["芝居","声乐","舞蹈","礼仪","颜值"];
+const startingAbility=30;
+const startingAbilityBudget=startingAbility*labels.length;
+const admissionTotalMin=200;
+const firstAdmissionTotalMax=250;
+const retryAdmissionTotalMax=270;
+const admissionMinimum=[33,33,33,32,startingAbility];
+const specialtyMinimum=45;
+const specialtyDiscussionLead=5;
+const specialtyAdmissionMinimum=[30,30,30,29,startingAbility];
+const dreamAwakeningGain=3;
+const dreamTrainingBonus=1;
+const festivalRehearsalGain=2;
+const extraPracticeGain=4;
+const latest = 115;
+const activities = [
+  ["观剧记笔记",[7,0,0,4,0],"你记下了三件事：她先看向搭档，停了一拍，才开口告别。合上本子时，你也记得朝让路的邻座点头道谢。"],
+  ["上声乐课",[0,19,0,0,0],"你在换气的地方画了一道小记号。再唱时，最后一个字的气息够用了，音也没有往下掉。"],
+  ["练芭蕾",[0,0,19,0,0],"你把重心慢慢移到支撑脚上。这一回，手指离开把杆片刻，镜子里的肩膀依旧平稳。"],
+  ["参加礼仪课",[0,0,0,18,0],"再走进房间时，你先站稳，看向老师，然后清楚地问好。起身后，你留了半拍，等她回应。"],
+  ["练习舞台仪表",[0,0,0,0,19],"你收好鬓发，放松肩膀，又往后退了几步。从观众席的距离看，眉眼更清楚了，站姿也舒展了些。"],
+  ["参加校园演出",[5,4,3,0,0],"你跟着伴奏走到台口，在标记旁站稳，把开场白送向最后一排。下台时，你已经记得从哪里起音、哪一拍迈步。"],
+  ["和朋友对戏",[14,0,0,5,0],"这次你等千夏把话说完才接戏。她忽然笑了：你刚刚那句，我真的想回答。你在台本上给这处留了一拍。"],
+  ["临摹节目单妆造",[0,0,0,4,7],"你把妆造画成了两张小图，分别标出近看和远看的轮廓。收工前，你洗净刷具，一样样放回原处。"],
+  ["加入合唱团",[0,11,0,4,0],"第二遍副歌，你听着邻座的尾音收声。两个人在同一个字上落稳，指挥的手还没放下，你们都忍住了换气。"],
+  ["练习日本舞踊",[0,0,8,4,0],"你先把重心送到前脚，再转身。老师这才把扇子递回来。你接过扇子，向她行礼，把刚才的步点又默数了一遍。"]
+];
+const trainingScenes=[
+  ["theater","写下那一拍",[
+    "上次回家后，你只记得那场戏让自己很难过，却说不出演员做了什么。这回再来，你把本子带进剧场，想只盯着告别那一段看。",
+    "散场后，灯一盏一盏熄下去。你把票夹在本子里，努力回想演到告别时，男役为什么迟迟没有开口。",
+    "妈妈凑过来看了看。你刚写下「她很难过」，她问：你是从哪里看出来的？你想起那一拍里，演员把要松开的手又握紧了一下。"
+  ],"stage"],
+  ["voice","跟钢琴唱完这一句",[
+    "你把平时哼的曲子唱给老师听。每次总到同一个字就得换气，她干脆用铅笔把那一句圈出来。",
+    "老师在琴上弹出起音。前半句你唱得很顺，到了最后三个字，气息一紧，声音就变细了。",
+    "老师按住谱纸：先把这一句念给我听。你在哪儿会自然停一下？你用铅笔圈出那个地方，重新跟琴起音。"
+  ],"voice"],
+  ["dance","扶把练一遍",[
+    "你在家试着学舞台上的动作，总在抬脚时向旁边晃。老师看了你做一遍，带你到把杆边从站稳开始。",
+    "教室的镜子照见整排把杆。你一心想把脚抬高，镜子里的肩膀却跟着抬了起来。",
+    "老师走过来，轻轻点了点你的手腕：把杆借你找平衡，重心还是要放在自己的脚上。你松开攥紧的手指，重新站好。"
+  ],"dance"],
+  ["manners","推门行礼",[
+    "上一次进教室，你一着急，边推门边把问候说完了。老师听见半句，索性请你把那次进门再做一遍。",
+    "老师让你在门外等候。听见「请进」时，你随着声音推门，问好和鞠躬差点挤在同一口气里。",
+    "她请你退回门外再来一次：先让对方听清你说的话，然后再行礼。你把手搭回门把上。"
+  ],"focus"],
+  ["postureStudio","对镜调整姿态",[
+    "节目单里的演员在台上站得很稳。你平时一被别人看着就会缩肩，于是请老师帮你看看自己的站姿。",
+    "老师在全身镜前贴了一道地标。你走到线旁一抬下巴，脖子就紧了。她让你往后退两步，先把肩放松，再试着抬眼。"
+  ],"focus"],
+  ["auditorium","走到台口",[
+    "礼堂开放给学员试演时，你报名读一小段开场白。老师让你从侧幕走进去，试试在伴奏里什么时候开口。",
+    "台词本还摊在谱架上。伴奏从礼堂里传出来，你在侧幕数了四拍，突然忘了第一句该落在哪个音上。",
+    "场边的同学朝你指了指地上的胶带。再过两拍，就该从那里走进光里了。你把开场白在心里重新过了一遍。"
+  ],"stage"],
+  ["auditorium","接千夏的台词",[
+    "课堂上说起对手戏，千夏从练习册里撕下一小页，约你到礼堂试同一段台词。你们照着纸连念了几轮，她忽然把自己的半页扣在椅子上。",
+    "她这次说「你终于来了」时声音很轻，跟你们前几遍排练时完全不同。你背熟的那句回答已经到了嘴边。",
+    "她抬头看你，小声提醒：这一遍，你就听我把话说完。你握着剧本，等她抬眼。"
+  ],"stage"],
+  ["mirror","画下妆造轮廓",[
+    "你给节目单上的同一个角色画了两次，近景和远景看起来却像两个人。你把照片带到窗边，想弄清到底是哪里变了。",
+    "节目单摊在窗边，封面上的妆发在远景照片里只剩几条清楚的线。你把镜子推到一旁，给稿纸留出位置。",
+    "你先画眉眼和发际，再把照片拿远一点，看看哪些细节隔着几排座位也认得出来。"
+  ],"focus"],
+  ["voice","加入副歌",[
+    "独唱时你知道什么时候进，合唱排到副歌却常被别人的声音带走。排练前，指挥把你安排到能清楚听见邻座的位置。",
+    "钢琴弹出前奏，前排已经唱完第一句。你怕进错，把眼睛牢牢盯在谱上，邻座什么时候换气也没有听见。",
+    "指挥停下来比了个手势：下一遍，先找你旁边那个人的声音。你抬起眼睛，等副歌的起拍。"
+  ],"voice"],
+  ["traditionalDance","收起扇子再转一次",[
+    "你看老师拿扇子转身时，原以为手先动就能跟上。她把扇子递给你，你想照着刚才看到的顺序试一次。",
+    "扇子在手里展开，你急着转身，袖口一下扫过扇缘。老师拍了一下节拍，请你在原地停住。",
+    "她指向你的脚尖：先把这一步走稳。等身体知道往哪里去，手里的扇子才跟得上。你把扇面轻轻收拢。"
+  ],"dance"]
+];
+const repeatPractice=[
+  ["同一段告别戏里，你留意到搭档始终背对观众站在暗处。妈妈轻声问：如果她再早一点回头，这次告别会变成什么样？","你画了两张简略的走位图，标出回头发生在第几拍。两个站位的差别，正好能解释你为什么在第二遍看出了迟疑。",["目光和走位","停顿与节奏","入场的步点","搭档的反应","侧幕的站位","谢幕的次序","视线和灯区","舞台上的距离"]],
+  ["老师收起上回那张谱，换了一句起伏更大的旋律。她轻弹首音：这一次，把每个元音唱得一样稳，别让高音突然变窄。","你先哼准跨度，再带上唱词。第二遍唱到高音时，嘴形和音量都稳了下来。",["长音的气息","弱起的音准","高低声区的衔接","句尾的咬字","轻声起唱","连续跳音","换气后的起音","新的旋律视唱"]],
+  ["老师把节拍放慢，让你从屈膝起身时留意两只脚的受力。你不再盯着脚尖，试着从镜子里看膝盖是否对着脚尖的方向。","你的膝盖和脚尖终于朝着同一个方向，起身和落下也能各占一拍。",["蹲起的重心","脚尖擦地的路线","单脚站立","手臂与脚步的配合","慢转的视线","小跳的落地","连续动作的轴线","换方向的步点"]],
+  ["老师让你练习离开房间。你刚转身，她说：问候可以等到对方看向你再说。你把手从门柄上收回来。","这一回，你等老师抬起头，先道谢，再退出去把门轻轻合上。",["退出房间的顺序","递交文件的姿势","接过东西时的致谢","迟到后的说明","打断前的问候","自我介绍的音量","集体问候的时机","谢幕站定后的礼节"]],
+  ["上次站近了看，姿势已经顺了许多。这回老师请你退到镜前更远的一道线，看看同样的神情隔着几排座位还看不看得清。","你把视线平放到远处，眉间放松了。即使站远一些，神情也显得清楚。",["远距离的表情","挺身与放松肩颈","转身时的手势","站定后的目光","灯下的妆发轮廓","侧面站姿","笑容与角色","下场时的姿态"]],
+  ["这回你拿到的是一段有伴奏的开场白。台口的同学提醒：台词说完还有四拍，别急着走。","说完开头那句，你等伴奏过完四拍才移步。身后的搭档顺着你的站位走到了光里。",["伴奏里的开口时机","有走位的独白","面向不同观众席","候场到上场的衔接","与搭档错身","忘词后的停顿","合唱后的换位","齐步谢幕"]],
+  ["你和千夏交换了角色。她用你平时的语气说出第一句，你听见自己的习惯，忍不住笑了一下。","换回角色后，你在原本会抢话的地方多等了一拍。千夏抬起头，你们的目光正好碰上。",["交换角色","同一句的不同情绪","较长的停顿","互相接住视线","背对观众时的反应","搭档忘词时的接法","不看剧本的走位","谢幕前的最后一句"]],
+  ["你把上回的妆造草稿放到窗边，再拿去看灯下的颜色。原来看着柔和的眉线，上了暖光就有些重。","你重新画了一条收淡的眉线，把日光与灯光下的颜色分别记在稿纸边。",["不同光线下的颜色","轮廓的深浅","发饰与脸型","轮廓的远近变化","角色年龄与眉眼","服装颜色与妆面","换装时的顺序","演出前用具的准备"]],
+  ["指挥把你调到另一排。身旁唱的不再是同一条旋律，你起先跟着她走了半句，听到和声不稳才停下。","你先听清另一声部，再用一个较轻的起音唱进来。两条旋律终于在拍子上遇到一起。",["听辨另一声部","和声的音量","同一拍的起音","统一母音","长句里的轮流换气","弱声齐唱","没有伴奏时的音准","合唱结束时的收声"]],
+  ["老师把扇子还给你：这回走到第二步再打开，先别让手抢在脚前面。你用手指在扇柄上轻轻数拍。","你等前脚站稳才展开扇面。扇子和袖口都跟在转身之后，在同一拍停住。",["开扇与落脚","扇面朝向","袖口与手腕","缓步的落点","转身前的停拍","跪坐后的起身","转身时的视线","收扇后的行礼"]]
+];
+const extraPractice=[
+  ["画出回头前后的走位","妈妈把节目单折到那一页：先画她站在哪里，再想想她当时能看见谁。你借过她的笔，把两个人的位置分开标了出来。","补记搭档的反应","你合上节目单，凭记忆补上一处先前漏掉的动作：搭档的手先动了，转身才跟上。"],
+  ["把高低两句连起来","老师停在高音前：这句先哼一遍。刚才你一想到要唱高，脖子就跟着抬了。你放下谱子，听她再弹一遍。","把难唱的两拍单拎出来","你只唱高音前后的两个音。老师用手指敲了敲谱架，第二遍，你在抬头之前就把音送了出去。"],
+  ["按慢拍完成屈膝起身","老师把节拍器往慢调了一格：下去的时候别急着回来，我想看你能不能在底下停稳。你听了一个完整的四拍才开始。","再做一组慢拍","你把动作放得比刚才更慢。起身时脚跟没有先抬，老师也收回了准备扶你的手。"],
+  ["道谢后退出房间","老师坐回原位，故意多看了两眼手里的纸。你差一点就要说告辞，想起刚才的话，又等到她抬起头。","再练一遍合门","你试着用另一只手接住门边，门在最后一点距离上也没有撞响。"],
+  ["退到远处练习抬眼","老师走到房间另一头：现在看我。先吸一口气，别急着把笑挂出来。你从镜子前退了几步，等她真的抬头才跟她打招呼。","练一次转身后的目光","你转过身，等双脚站稳才看向老师。她从另一头说：这次我看得出，你是在跟我打招呼。"],
+  ["等伴奏过四拍再移步","搭档在侧幕后伸出四根手指，说：你要是走快了，我就只能追。你笑了一下，跟着她的手重新数拍。","再跑一次进场走位","你们把换位的地方贴了个小标记，再走一遍时，谁也没有挡住对方的视线。"],
+  ["换回角色，留一拍再接","千夏问：我刚才是不是把你平时抢话的样子也演进去了？你没忍住笑。她把剧本还你：那再来，轮到你听我说。","脱开剧本再对一句","你们把剧本扣在椅子上。千夏故意换了个词，你停了一下，还是把这句顺着她的话接上了。"],
+  ["对照日光和暖光画眉线","负责灯光的同学从旁边拉过一盏台灯：你把稿子拿过来看看，远一点是不是更明显？你翻出原来的笔，先在纸角试了两下。","给灯光版补一份色样","你把两种深浅并排涂在稿纸边，再拿到远处看，这次能一眼分出灯下哪一种合适。"],
+  ["听清另一声部再加入","邻座见你又跟错了一句，小声说：我们开头不同，尾巴是一起的。她唱完前两个音，用指尖替你数着进入的位置。","和邻座单练一次和声","这回不等全团一起唱。你和邻座只练交接的那两拍，分开唱都能找到各自的起音。"],
+  ["等前脚站稳再开扇","老师握着合上的扇子替你打拍子：第一步先空着。真站稳了再开，我会在旁边等你。你把右手停在腰旁。","单练收扇和落脚","你把动作拆成两段，先让两脚站定，再收拢扇骨。下一遍，两件事正好接在一起。"]
+];
+const firstPracticeExtra=[
+  ["补记演员的停顿","你用笔尖点了点纸，把开口前的那几拍从记忆里数了一遍。"],
+  ["试着一口气轻唱句尾","你把伴奏放慢，专练尾音。老师合上琴盖前，说这次听得见最后一个字了。"],
+  ["在把边多站四拍","你把指尖放松，一拍一拍数下去，最后一拍才重新碰到把杆。"],
+  ["重练一遍进门问候","你在门外停了一息，等屋里应声，再把问候完整地说出来。"],
+  ["在镜前放松肩颈","你抬肩再松开。镜子里领口回到原位，你记住了这个站法。"],
+  ["再走一趟侧幕到台口","你回到侧幕，闭着嘴数完上场的拍子，踩着伴奏走到标记边。"],
+  ["让千夏先说完第一句","你把台本压在膝上，听清她上一句结尾的语气，再决定自己的第一声有多重。"],
+  ["试画一个远景轮廓","你把节目单拿远一点，画下还能看得清的轮廓，把其余的线先擦掉。"],
+  ["单独练副歌的收声","你和身边的同学各唱半句，在最后一个字一起落下。"],
+  ["不拿扇子再走一遍","老师把扇子搁在一旁。你空着手走完，终于感到前脚什么时候真正站稳。"]
+];
+const examAgeCutoff="04-01";
+const ageYear = (birth,age) => Number(birth.slice(0,4)) + age + Number(birth.slice(5) > examAgeCutoff);
+const cohortYearOffset=1912;
+const cohort = year => year - cohortYearOffset;
+const total = scores => scores.reduce((sum,value)=>sum+value,0);
+const firstExamAge=15;
+const lastExamAge=18;
+const admissionChances=[.75,.80,.85,.90];
+function admissionTotalMax(attempts){
+  return attempts.length===0?firstAdmissionTotalMax:retryAdmissionTotalMax;
+}
+function qualifiesForAdmission({scores,attempts}){
+  const scoreTotal=total(scores);
+  if(scoreTotal<admissionTotalMin||scoreTotal>admissionTotalMax(attempts))return false;
+  return admissionMinimum.every((minimum,index)=>scores[index]>=minimum)
+    || (Math.max(...scores)>=specialtyMinimum
+      && specialtyAdmissionMinimum.every((minimum,index)=>scores[index]>=minimum));
+}
+const game = document.getElementById("game");
+let player;
+const cohorts = Array.from({length:latest-64},(_,i)=>i+65);
+const firstSupportedExamYear=cohorts[0]+cohortYearOffset;
+const lastSupportedExamYear=cohorts.at(-1)+cohortYearOffset;
+const birthRangeHint=`可选出生日期为 ${firstSupportedExamYear-firstExamAge-1}-04-02 至 ${lastSupportedExamYear-firstExamAge}-${examAgeCutoff}，对应首次报考 ${firstSupportedExamYear}–${lastSupportedExamYear} 年（第 ${cohorts[0]}–${cohorts.at(-1)} 期）。`;
+function art(caption){
+  return '<figure class="scene-art"><p>'+caption+'</p></figure>';
+}
+function drawFeature(scene,kind,animate){
+
+  scene.dataset.feature=kind;
+  const picture=document.createElement("div");
+  picture.className="feature-picture feature-picture--"+kind;
+  picture.setAttribute("aria-hidden","true");
+  const cell=atlasScenes[kind];
+  if(cell){
+    const [sheet,column,row]=cell;
+    picture.classList.add("feature-picture--atlas","feature-picture--"+sheet);
+    picture.style.setProperty("--cell-x",column);
+    picture.style.setProperty("--cell-y",row);
+  }
+  scene.prepend(picture);
+  if(!animate)return;
+  picture.classList.add("is-animated");
+  const motion=document.createElement("div");
+  motion.className="feature-motion feature-motion--"+kind;
+  picture.append(motion);
+  if(kind==="live-show")addPetals(picture,15);
+}
+function addPetals(parent,count){
+  for(let i=0;i<count;i++){
+    const petal=document.createElement("i");
+    petal.className="feature-petal";
+    petal.style.setProperty("--petal-x",(12+(i*17)%77)+"%");
+    petal.style.setProperty("--petal-size",(4+i%6)+"px");
+    petal.style.setProperty("--petal-time",(3.5+i%5*.32)+"s");
+    petal.style.setProperty("--petal-delay",(i*.16)+"s");
+    petal.style.setProperty("--petal-drift",((i%5-2)*7)+"vw");
+    parent.append(petal);
+  }
+}
+const atlasScenes={
+  voice:["training",0,0],dance:["training",1,0],mirror:["training",0,1],
+  auditorium:["training",1,1],manners:["training",0,2],traditionalDance:["training",1,2],
+  schoolWalk:["locations",0,0],schoolHall:["locations",0,2],winterWalk:["locations",1,0],school:["locations",0,1],
+  theater:["locations",1,1],practicalExam:["locations",1,2],
+  homeStairs:["home",0,0],homeDinner:["home",1,0],homeRoom:["home",0,1],mailCounter:["home",1,1]
+};
+function paintScene(scene,kind,animate=false){
+  document.body.dataset.stageArt=kind;
+  scene.dataset.scene=kind;
+  scene.querySelector(".feature-picture")?.remove();
+  delete scene.dataset.feature;
+  if(kind==="takarazuka")return;
+  drawFeature(scene,kind,animate);
+}
+
+function drawRadar(canvas,values){
+  const ctx=canvas.getContext("2d");
+  const onPaper=Boolean(canvas.closest(".character-sheet"));
+  const scale=Math.max(100,...values);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const point=(i,ratio)=>[160+88*ratio*Math.cos(i*Math.PI*2/5-Math.PI/2),126+88*ratio*Math.sin(i*Math.PI*2/5-Math.PI/2)];
+  const polygon=(ratios,stroke,fill)=>{
+    ctx.beginPath();ratios.forEach((ratio,i)=>{const [x,y]=point(i,ratio);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.closePath();
+    if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=stroke;ctx.stroke();
+  };
+  for(const ring of [.25,.5,.75,1])polygon(labels.map(()=>ring),onPaper?"#70517374":"#ad8caf75");
+  polygon(values.map(value=>value/scale),onPaper?"#70447d":"#ffe1b2",onPaper?"#b57fbc63":"#c48cf47d");
+  ctx.font="15px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle=onPaper?"#302036":"#fff1f5";
+  labels.forEach((label,i)=>ctx.fillText(label+" "+values[i],...point(i,1.27)));
+  canvas.setAttribute("aria-label",labels.map((label,i)=>label+" "+values[i]).join("、"));
+}
+
+const aspirations=[
+  "成为能用台词和停顿打动观众的演员",
+  "成为能用歌声打动观众的演员",
+  "成为能用舞步讲故事的演员"
+];
+const studentCard=document.getElementById("student-card");
+const studentCardTrigger=document.getElementById("student-card-trigger");
+studentCardTrigger.addEventListener("click",()=>{
+  if(!player||studentCard.open)return;
+  document.getElementById("student-name").textContent=player.name;
+  document.getElementById("student-country").textContent=player.region;
+  document.getElementById("student-age").textContent=(player.phase===0?8:player.phase===1||player.performanceResult?13:player.age)+" 岁";
+  const aspiration=document.getElementById("student-aspiration");
+  aspiration.hidden=player.dream===undefined;
+  if(!aspiration.hidden){
+    aspiration.textContent=aspirations[player.dream]+"。训练涉及"+labels[player.dream]+"时额外 +"+dreamTrainingBonus+"。";
+  }
+  document.getElementById("student-scores").innerHTML=labels.map((label,index)=>
+    `<tr><th scope="row">${label}</th><td>${player.scores[index]}</td></tr>`
+  ).join("");
+  const gains=document.getElementById("student-gains");
+  gains.textContent=formatGains(player.gains);
+  gains.hidden=!gains.textContent;
+  drawRadar(document.getElementById("student-radar"),player.scores);
+  studentCard.showModal();
+});
+function placeSceneHeading(story=true){
+  const heading=game.querySelector("h1");
+  const slot=document.getElementById("scene-heading");
+  const chapter=document.createElement("span");
+  chapter.className="chapter-number";
+  chapter.textContent="第一章 · 前篇";
+  slot.replaceChildren(chapter,heading);
+  slot.hidden=false;
+  studentCardTrigger.hidden=!story||!player;
+  document.getElementById("main").classList.toggle("story-mode",story);
+}
+function formatBirthInput(field){
+  const cursor=field.selectionStart??field.value.length;
+  const digitCount=field.value.slice(0,cursor).replace(/\D/g,"").length;
+  const digits=field.value.replace(/\D/g,"").slice(0,8);
+  const formatted=[digits.slice(0,4),digits.slice(4,6),digits.slice(6)].filter(Boolean).join("-");
+  if(field.value!==formatted){
+    field.value=formatted;
+    const position=Math.min(formatted.length,digitCount+Number(digitCount>4)+Number(digitCount>6));
+    field.setSelectionRange(position,position);
+  }
+}
+function birthDateError(input){
+  const [yearText,monthText="",dayText=""]=input.split("-");
+  if(monthText.length!==2)return "";
+  const month=Number(monthText);
+  if(month<1||month>12)return "月份须为 01–12。";
+  if(dayText.length!==2)return "";
+  const year=Number(yearText);
+  const leap=year%4===0&&(year%100!==0||year%400===0);
+  const lastDay=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][month-1];
+  const day=Number(dayText);
+  return day<1||day>lastDay?`${year} 年 ${month} 月的日期须为 01–${lastDay}。`:"";
+}
+function parseBirthDate(input){
+  return /^\d{4}-\d{2}-\d{2}$/.test(input)&&!birthDateError(input)?input:null;
+}
+function create() {
+  document.getElementById("main").classList.remove("story-mode");
+  const slot=document.getElementById("scene-heading");
+  slot.hidden=true;
+  slot.replaceChildren();
+
+  const birthplaces = {
+    "中国":["北京","上海","广州","深圳","成都","杭州","香港","澳门","台北","高雄"],
+    "日本":["札幌","仙台","东京","横滨","名古屋","京都","大阪","神户","宝冢","广岛","福冈","那霸"],
+    "韩国":["首尔","釜山","仁川","大邱"],
+    "新加坡":["新加坡"],
+    "马来西亚":["吉隆坡","乔治市","新山"],
+    "澳大利亚":["悉尼","墨尔本","布里斯班","珀斯"],
+    "新西兰":["奥克兰","惠灵顿","基督城"],
+    "英国":["伦敦","曼彻斯特","爱丁堡"],
+    "法国":["巴黎","里昂","马赛"],
+    "德国":["柏林","慕尼黑","汉堡"],
+    "美国":["纽约","洛杉矶","旧金山","芝加哥","西雅图"],
+    "加拿大":["温哥华","多伦多","蒙特利尔","渥太华"]
+  };
+  game.innerHTML = `<h1>你的第一束光</h1>${art("出生地")}<section class="character-sheet"><form id="character" autocomplete="off">
+  <div class="grid"><label>姓名<input name="hero" required maxlength="24"></label><label>出生国家<select name="region" required><option value="" disabled selected>请选择国家</option>${Object.keys(birthplaces).map(country=>`<option>${country}</option>`).join("")}</select></label><label>出生地点<select name="city" required disabled><option value="">请先选择国家</option></select></label><label>出生日期<input name="birth" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" placeholder="yyyy-mm-dd" title="请输入 yyyy-mm-dd" aria-describedby="birth-error" required><span id="birth-error" class="error" aria-live="polite" hidden></span></label></div>
+  <h2>初始能力</h2><p class="muted">你可以自由分配能力点数。分配方式会影响后续报考和成长路线。</p>
+  <div class="talent-board"><div class="sliders">${labels.map((label,i)=>`<label class="slider-row"><span>${label}</span><output id="value${i}">${startingAbility}</output><input name="stat" type="range" min="0" max="${startingAbilityBudget}" value="${startingAbility}" aria-label="${label}"></label>`).join("")}</div><canvas class="radar" width="320" height="240" role="img"></canvas></div>
+  <p id="budget" aria-live="polite"></p><p id="formError" class="error" role="alert"></p><button class="primary">开始童年</button></form></section>`;
+  const form = document.getElementById("character");
+  const fields = form.elements;
+  fields.region.addEventListener("change",()=>{
+    const cities = birthplaces[fields.region.value] || [];
+    const placeholder = new Option("请选择","",true,true);
+    placeholder.disabled = true;
+    fields.city.replaceChildren(placeholder,...cities.map(city=>new Option(city,city)));
+    fields.city.disabled = cities.length===0;
+  });
+  const birthError=document.getElementById("birth-error");
+  fields.birth.addEventListener("input",()=>{
+    formatBirthInput(fields.birth);
+    const message=birthDateError(fields.birth.value);
+    fields.birth.setCustomValidity(message);
+    fields.birth.setAttribute("aria-invalid",String(Boolean(message)));
+    birthError.textContent=message;
+    birthError.hidden=!message;
+  });
+  const statInputs=[...fields.stat];
+  const readScores=()=>statInputs.map(input=>Number(input.value));
+  function sync(){
+    const scores=readScores();
+    document.getElementById("budget").textContent="剩余点数 "+(startingAbilityBudget-total(scores))+" / "+startingAbilityBudget;
+    scores.forEach((value,i)=>document.getElementById("value"+i).textContent=value);
+    drawRadar(form.querySelector(".radar"),scores);
+  }
+  for(const input of statInputs){
+    input.addEventListener("input",()=>{
+      const scores=readScores();
+      const available=startingAbilityBudget-total(scores)+Number(input.value);
+      input.value=Math.min(Number(input.value),available);
+      sync();
+    });
+  }
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const birth=parseBirthDate(fields.birth.value);
+    if(!birth){
+      document.getElementById("formError").textContent="请输入有效的出生日期，例如 2000-03-15。";
+      fields.birth.focus();
+      return;
+    }
+    const scores=readScores();
+    const age=firstExamAge;
+    const cities = birthplaces[fields.region.value] || [];
+    const remaining=startingAbilityBudget-total(scores);
+    const invalidFields=[
+      [!fields.hero.value.trim(),fields.hero,"请输入姓名。"],
+      [!cities.includes(fields.city.value),fields.city,"请选择出生地点。"],
+      [remaining!==0,statInputs[0],"请分配全部 "+startingAbilityBudget+" 点初始能力。"],
+      [!cohorts.includes(cohort(ageYear(birth,age))),fields.birth,birthRangeHint]
+    ];
+    const invalid=invalidFields.find(([failed])=>failed);
+    if(invalid){
+      document.getElementById("formError").textContent=invalid[2];
+      invalid[1].focus();
+      return;
+    }
+    player={name:fields.hero.value.trim(),city:fields.city.value.trim(),region:fields.region.value,birth,age,scores,talent:scores.slice(),phase:0,slots:1,attempts:[],note:"窗边挂着一串玻璃星星。多年以后，你还会记得它在夜里摇晃的声音。"};
+
+    transitionScene("角色生成中",showEncounter,true);
+  });
+  placeSceneHeading(false);
+  paintScene(game.querySelector(".scene-art"),"takarazuka");
+  sync();
+}
+const chapterCurtain=document.getElementById("chapter-curtain");
+let sceneReveal=null;
+async function transitionScene(label,show,fullCurtain=false){
+  if(sceneReveal)return;
+  const main=document.getElementById("main");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".scene-crossfade")?.remove();
+  if(!fullCurtain||reduced){
+    const outgoing=reduced?null:game.querySelector(".scene-art")?.cloneNode(true);
+    const wasStory=main.classList.contains("story-mode");
+    show();
+    main.scrollTop=0;
+    const incoming=game.querySelector(".scene-art");
+    if(outgoing&&incoming&&outgoing.dataset.scene!==incoming.dataset.scene){
+      const overlay=document.createElement("div");
+      overlay.className=wasStory?"scene-crossfade story-mode":"scene-crossfade";
+      overlay.setAttribute("aria-hidden","true");
+      outgoing.classList.add("scene-outgoing");
+      outgoing.querySelector("p")?.remove();
+      overlay.append(outgoing);
+      document.body.append(overlay);
+      outgoing.animate([{opacity:1},{opacity:0}],{duration:260,easing:"ease-in-out",fill:"forwards"})
+        .finished.then(()=>overlay.remove(),()=>overlay.remove());
+    }
+    return;
+  }
+  const status=document.getElementById("generation-status");
+  const duration=1250;
+  let reveal;
+  sceneReveal=new Promise(resolve=>{reveal=resolve;});
+  main.inert=true;
+  main.setAttribute("aria-busy","true");
+  chapterCurtain.hidden=false;
+  try{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    chapterCurtain.classList.remove("open");
+    await dialoguePause(duration);
+    chapterCurtain.classList.add("generating");
+    status.textContent=label;
+    await dialoguePause(350);
+    show();
+    main.scrollTop=0;
+  }finally{
+    chapterCurtain.classList.remove("generating");
+    chapterCurtain.classList.add("open");
+    await dialoguePause(duration);
+    chapterCurtain.hidden=true;
+    status.textContent="";
+    main.inert=false;
+    main.removeAttribute("aria-busy");
+    (game.querySelector(".scene-dialogue")||game.querySelector("input"))?.focus({preventScroll:true});
+    sceneReveal=null;
+    reveal();
+  }
+}
+const encounterScripts={
+  theater:{
+    scene:"live-show",caption:"剧场 · 幕布升起",
+    lines:[
+      "灯火柔和地敛去光华，谢幕的钟声轻轻落下来。",
+      "男役松开搭档交握的手，两个人默契十足地一同回身，朝着台下躬身。",
+      "妈妈偏过头，笑着看向身侧小小的你：\n爱理，刚刚看完啦，觉得怎么样？",
+      "你抬眼，目光还黏在闪闪发光的舞台上。"
+    ],
+    responses:["很好看，妈妈。","我不知道该怎么形容。","我还想再看一次。"],
+    followup:[
+      "妈妈听完，又轻声问：\n刚才你最喜欢哪一瞬间？"
+    ],
+    moments:["演员开口前的那秒沉默","闭上眼还在回响的歌声","大阶梯上同时落地的脚步"]
+  },
+  film:{
+    scene:"recording",caption:"客厅 · 银幕亮起",
+    lines:[
+      "影像播到谢幕，画面微微颤了颤。你拖回进度条，门外有人喊你吃饭，你低声回道：再等一分钟。",
+      "妈妈走到沙发背后，轻轻俯身，气息落在你的耳边：\n爱理，还不肯起身吗？是不是被舞台勾住心啦？",
+      "你一瞬都舍不得移开盯着屏幕的眼睛。"
+    ],
+    responses:["我想追上舞台上的光。","好像……我也想站在上面试一试。","不想打断这一场美梦。"],
+    replies:[
+      "妈妈：原来是被光抓住了。那就挑一束，好好收在心里吧。",
+      "妈妈：哇，是这样吗？那记住这个心动的瞬间。",
+      "妈妈：那就让美梦多停留一小会儿，挑一刻留住。"
+    ],
+    followup:[
+      "妈妈指尖轻轻拂过你的发顶，温柔发问：\n那把哪一幕好好珍藏起来？"
+    ],
+    moments:["启唇之前，屏住呼吸的静默","歌声落进心底的震颤","台阶上同步落下的脚步声"]
+  }
+};
+function showDialogueScene(title,caption,scene,animate=false){
+  game.innerHTML=`<section class="cue ${animate?"playing":""}"><h1>${title}</h1>${art(caption)}<div class="scene-dialogue" role="region" aria-label="剧情对话" tabindex="0"></div></section>`;
+  placeSceneHeading();
+  paintScene(game.querySelector(".scene-art"),scene,animate);
+  const dialogue=game.querySelector(".scene-dialogue");
+  dialogue.focus({preventScroll:true});
+  return dialogue;
+}
+const dialoguePause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function followDialogue(dialogue,update){
+  const atEnd=dialogue.scrollTop+dialogue.clientHeight>=dialogue.scrollHeight-24;
+  update();
+  if(atEnd)dialogue.scrollTop=dialogue.scrollHeight;
+}
+async function writeDialogue(dialogue,lines,firstPause=320){
+  if(sceneReveal)await sceneReveal;
+  if(!dialogue.isConnected)return false;
+  if(!lines.length)return true;
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){
+    followDialogue(dialogue,()=>dialogue.append(...lines.map(line=>{
+      const paragraph=document.createElement("p");
+      paragraph.textContent=line;
+      return paragraph;
+    })));
+    return true;
+  }
+  let skipped=false;
+  let resume;
+  const pause=ms=>skipped?Promise.resolve():new Promise(resolve=>{
+    const timer=setTimeout(resolve,ms);
+    resume=()=>{clearTimeout(timer);resolve();};
+  });
+  const skipText=()=>{
+    skipped=true;
+    resume?.();
+  };
+  const onClick=event=>{
+    if(dialogue.isConnected&&!event.target.closest("button,a,input,select,textarea,label,summary,dialog,.scene-dialogue p"))skipText();
+  };
+  const onKey=event=>{
+    if(event.code==="Space"&&event.target===dialogue){
+      event.preventDefault();
+      skipText();
+    }
+  };
+  document.addEventListener("click",onClick);
+  dialogue.addEventListener("keydown",onKey);
+  dialogue.classList.add("is-writing");
+  try{
+    for(const [index,line] of lines.entries()){
+      await pause(index===0?firstPause:320);
+      if(!dialogue.isConnected)return false;
+      const paragraph=document.createElement("p");
+      followDialogue(dialogue,()=>dialogue.append(paragraph));
+      for(const letter of line){
+        if(skipped)break;
+        if(!dialogue.isConnected)return false;
+        followDialogue(dialogue,()=>{paragraph.textContent+=letter;});
+        await pause(/[，。？！：\n]/.test(letter)?105:31);
+      }
+      if(skipped)followDialogue(dialogue,()=>{paragraph.textContent=line;});
+    }
+    return dialogue.isConnected;
+  }finally{
+    document.removeEventListener("click",onClick);
+    dialogue.removeEventListener("keydown",onKey);
+    dialogue.classList.remove("is-writing");
+  }
+}
+function dialogueChoices(dialogue,labels,choose){
+  const controls=document.createElement("div");
+  controls.className="controls";
+  labels.forEach((label,index)=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=label;
+    button.addEventListener("click",()=>{
+      controls.remove();
+      dialogue.focus({preventScroll:true});
+      choose(index);
+    });
+    controls.append(button);
+  });
+  followDialogue(dialogue,()=>dialogue.append(controls));
+  return controls;
+}
+async function showEncounter(){
+  const dialogue=showDialogueScene("相遇","童年 · 周末的下午","takarazuka");
+  if(await writeDialogue(dialogue,[
+    "八岁那年，有个周末你跟妈妈去图书馆还书。出口的小桌上摆着几本旧节目单，说是可以带走。你选了封面有红幕的那一本。",
+    "出了门，妈妈在路边帮你翻开折起的一角：这是宝冢的演出。我以前看过。那页有张长阶梯的照片，折痕正好压过最下面一级。",
+    "最下面的两个人牵着手，鞋尖刚好朝向同一边。你从包里摸出铅笔，在最下面一级旁边点了个小点：她们下台阶也得一起数拍吗？妈妈说：照片看不出来。你想亲眼看看，还是回家先找段影像放给你看？"
+  ])){
+    dialogueChoices(dialogue,["随同家人踏进剧场，亲眼见证舞台","启动影像，在画面里聆听舞台的故事"],index=>{
+      if(index===1){transitionScene("打开影像",()=>playEncounter("film"));return;}
+      const enterTheater=()=>transitionScene("前往剧场",()=>playEncounter("theater"));
+      if(player.region==="日本"){enterTheater();return;}
+      transitionScene("前往日本",async()=>{
+        const journey=showDialogueScene("前往日本","","takarazuka");
+        if(await writeDialogue(journey,[
+          "妈妈先查了演出日期，又问家里哪几天能一起出门。行程定下来后，她把票夹进那本节目单，让你保管到剧场。",
+          "抵达日本那天，妈妈在站台上核对换乘的车次。你把节目单从包里拿出来，翻到画着红幕的那一面。"
+        ]))dialogueChoices(journey,["抵达日本，前往剧场"],enterTheater);
+      });
+    });
+  }
+}
+async function playEncounter(kind){
+  const script=encounterScripts[kind];
+  const dialogue=showDialogueScene("第一束追光",script.caption,script.scene,true);
+  const opening=kind==="theater"
+    ?"进场后，妈妈把节目单放在你膝上，替你指了指舞台上的阶梯。你本来想数它有几级，等演员走上去，就忘了接着数。"
+    :"妈妈把影像点到开头，说等阶梯亮起来就叫她。你原本答应只看一小段，听见开场的第一声钟，还是把手从暂停键上移开了。";
+  if(!await writeDialogue(dialogue,[opening,...script.lines]))return;
+  dialogueChoices(dialogue,script.responses,async index=>{
+    const lines=script.replies?[script.replies[index],...script.followup]:script.followup;
+    if(await writeDialogue(dialogue,[`${player.name}：${script.responses[index]}`,...lines])){
+      dialogueChoices(dialogue,script.moments,moment=>{
+        player.takarazukaEncounter=kind;
+        player.dream=moment;
+        addGains(labels.map((_,index)=>index===moment?dreamAwakeningGain:0));
+        transitionScene(kind==="theater"?"回到家中":"看完影像",()=>showChildhoodWish(moment));
+      });
+    }
+  });
+}
+async function showChildhoodWish(moment){
+  const reflections=[
+    "你站在家里的镜子前，把记得最清楚的那句台词说了三遍。前两遍都说得太急。第三遍，你让自己先看着镜子里的人，等到真有一句话想对她说，才开口。",
+    "你坐在床沿，把谢幕的旋律轻轻哼了几遍。唱到最高的那个音，声音一下就轻了。你试着接下去，才发现自己记得最清楚的，是最后一个音落下后，台下安静的那一小会儿。",
+    "你扶着楼梯栏杆，试着把脚落在记忆里的那一拍。第一次踩得太重，第二次又抢了半拍。第三次，鞋底轻轻碰到台阶，你站在楼梯口，忍不住回头看了看。"
+  ];
+  const dialogue=showDialogueScene("童年 · 第一个愿望",moment===2?"家中 · 楼梯口":"家中 · 卧室",moment===2?"homeStairs":"homeRoom");
+  if(await writeDialogue(dialogue,[reflections[moment]])){
+    dialogueChoices(dialogue,["去吃晚饭"],()=>transitionScene("来到餐桌旁",showChildhoodDinner)).classList.add("growth-controls");
+  }
+}
+async function showChildhoodDinner(){
+  const dialogue=showDialogueScene("童年 · 第一个愿望","家中 · 餐桌","homeDinner");
+  const closeToSchool=player.region==="日本"&&player.city==="宝冢";
+  const livingTalk=closeToSchool?[
+    "妈妈没有马上回答。她给你夹了一筷子菜，才问：那你愿意先去试一节课吗？周三放学有空，回来还赶得上晚饭。",
+    "你问能不能自己挑。妈妈说当然，吃完饭就把冰箱上的课表拿下来，和你一起看哪个空格真的腾得出来。"
+  ]:player.region==="日本"?[
+    "妈妈把汤往你面前推了推：宝冢离家有些远。你才八岁，我们先把眼前想学的东西弄明白。以后要真得离家住，连早上怎么叫醒自己都得学。",
+    "你说你可以定闹钟。她笑了：那明早先别把它按掉。至于课程，周末我们去附近看看，你自己跟老师说说想学什么。"
+  ]:[
+    "妈妈在碗沿上搁下勺子：从这里去日本不近。等你长到能报考，真要在那边住，遇到听不懂的时候，连问路都得自己开口。",
+    "你低头把一粒米拨到碗边，小声说：那我先学怎么问。妈妈听清了，给你添了半碗汤：好。周末我陪你去附近问一节课，到时候第一句你自己说。"
+  ];
+  const memories=[
+    "你说你刚才在镜前学着讲台词，说得一急，那个停顿就没了。",
+    "你说你刚才又把谢幕那段曲子哼了一遍。妈妈认出开头，轻轻接了两个音。",
+    "你说刚才楼梯上那三声是你在数拍。妈妈这才笑了：我还以为你在找楼上丢的东西。"
+  ];
+  const lines=[
+    "开饭时，节目单还夹在你的胳膊底下。妈妈让你把它放到桌边，免得沾上汤，问你刚才怎么磨蹭了那么久。",
+    memories[player.dream],
+    "妈妈问：这么喜欢，想学吗？你差点只点点头。想了一会儿，还是把真正想说的那句讲了出来：我以后想考宝冢音乐学校。我也想站上那个舞台。",
+    ...livingTalk
+  ];
+  if(await writeDialogue(dialogue,lines)){
+    dialogueChoices(dialogue,["去看看周末的课程"],()=>{
+      player.note="到了周末，妈妈把打听来的课程一项项念给你听。你想起餐桌上说过的话，把最想先试的一项指给她看。";
+      transitionScene("进入童年启蒙",render,true);
+    }).classList.add("growth-controls");
+  }
+}
+
+function availableGains({scores,attempts},gain){
+  let remaining=Math.max(0,admissionTotalMax(attempts)-total(scores));
+  return gain.map(value=>{
+    const increase=Math.min(remaining,value);
+    remaining-=increase;
+    return increase;
+  });
+}
+function addGains(gain){
+  player.gains=availableGains(player,gain);
+  player.scores=player.scores.map((value,i)=>value+player.gains[i]);
+}
+function formatGains(gain=[]){
+  return gain.map((value,index)=>value?labels[index]+" +"+value:"").filter(Boolean).join(" · ");
+}
+function practiceGainChips(gains=[]){
+  return gains.map((value,index)=>value>0
+    ?`<strong class="gain-chip" style="--gain-delay:${index*55}ms">${labels[index]} <b>+${value}</b></strong>`
+    :"").join("");
+}
+function recordPracticeGains(gain){
+  addGains(gain);
+  player.stageGains=player.gains.map((value,index)=>value+(player.stageGains?.[index]??0));
+}
+function trainingGain(gain,dream){
+  return gain.map((value,index)=>value>0&&index===dream?value+dreamTrainingBonus:value);
+}
+function practiceStory(activity,count=0){
+  const initial=trainingScenes[activity][2];
+  const [secondAction,lesson,extraAction,extraResult]=extraPractice[activity];
+  if(count===0)return {
+    lines:initial,note:activities[activity][2],action:trainingScenes[activity][1],
+    extraAction:firstPracticeExtra[activity][0],extraResult:firstPracticeExtra[activity][1]
+  };
+  const [coaching,outcome,topics]=repeatPractice[activity];
+  if(count===1)return {
+    lines:[coaching,lesson],note:outcome,action:secondAction,extraAction,extraResult
+  };
+  const focus=topics[count-2]??topics.at(-1);
+  return {
+    lines:[
+      "这回练的是"+focus+"。你翻到笔记的新一页，只抄下今天这一项。",
+      "你先试了一遍，再把"+focus+"里拿不准的地方单独挑出来。整段再走一遍之前，先把这个地方练顺。"
+    ],
+    note:"再做一遍时，你能听出或看清"+focus+"刚才没做准的地方。你在笔记边上记下了下次要留意的细节。",
+    action:"练习"+focus,extraAction:"加练"+focus,
+    extraResult:"你留出最后几分钟，又把"+focus+"从头做了一遍。这回在容易卡住的地方停下来检查，过了再接后面。"
+  };
+}
+function familyPracticalities(p,year){
+  if(p.region==="日本"&&p.city==="宝冢"){
+    return [
+      "妈妈拿铅笔在会场地址下面划了一道：考上了就从家里走。考试那天你想自己去，还是我送你到门口？",
+      "你说：周六我先照着集合时间走一趟。要是找得到入口，考试那天我想自己去。妈妈说：好，回来跟我说从家里走了多久，我也好知道几点叫你起床。"
+    ];
+  }
+  const dorm=year>=1970?"学校的宿舍「すみれ寮」":"学校安排的住处";
+  if(p.region==="日本"){
+    return [
+      "妈妈看着会场地址问：从"+p.city+"过去，赶得上集合吗？要是得头一天就到，我陪你去。等考试地点定下来，咱们一起看车次。",
+      "她翻到住宿那一页：考试去几天，入学是天天去。要是没法从家里通学，考上就得住校。咱们先看看"+dorm+"怎么申请，住宿和吃饭一个月要多少。",
+      "你问：要是住进去第一晚就想回家呢？妈妈想了想：收拾好了就给家里打个电话。那天晚上我在家，等你打来。"
+    ];
+  }
+  return [
+    "妈妈圈住考试日期：从"+p.region+"去日本，这趟我陪你。我们先算要在那边待几天。你在这边读书，学校要认哪些证明，我也陪你问清楚，再去订机票和住处。",
+    "她又翻回住宿那一页：考上就得住校。我们问问"+dorm+"什么时候能搬进去，到时候我陪你去办入住。等我回家了，你要是在那边发烧，知道先找谁吗？",
+    "你张口就说找她。妈妈笑了一下，把笔递给你：家里的电话你记得。再留一行，等问清楚了，把夜里能找到的老师或宿舍联系人也写上。"
+  ];
+}
+async function showApplicationTalk(submitted){
+  const dialogue=showDialogueScene(submitted?"愿书寄出之后":"冬夜 · 和家人商量",submitted?"邮局 · 柜台":"家中 · 餐桌",submitted?"mailCounter":"homeDinner");
+  const openings=[
+    "工作人员压好封口，把存根递给你。你下意识还攥着信封的另一角，听见对方说好了，才松开手。",
+    "柜台上有个很浅的墨印。等章盖下来，你才认出自己一直用指尖沿着那道旧印来回描。",
+    "工作人员问你要不要保留存根。你把它夹进随身的小本子里。那一页已经折起了角，翻开正好能看见考试日期。",
+    "最后一次能够递交的信封滑进柜台里。你没急着走，等打印机吐完存根，认真看了一遍上面的日期。"
+  ];
+  const preparations=[
+    "你给千夏发消息：寄出去了。她回得很快：那明天照旧，放学去排练室？你把原先想临时加上的几项划掉，只答应先练好手头的一段。",
+    "你把存根收进透明夹，在一张旧便签背面记下本周想练顺的半页谱子。等公交时，你翻出来又对了一遍拍号。",
+    "你从包里摸出一支漏墨的笔，换支干净的，在备考本上约好一次完整的模拟。第一次练到哪儿卡住，就把那一页折个角。",
+    "走出邮局时，你没重看路上的练习表。你先给家里发了句「寄出了」，然后把三月之前的训练和能好好休息的日子都留在日历上。"
+  ];
+  const ageIndex=player.age-15;
+  const continuePreparation=()=>dialogueChoices(dialogue,[submitted?"在日历上排练习":"把材料清单夹进练习本"],()=>{
+    player.note="";
+    transitionScene("进入考前准备",render,!submitted);
+  }).classList.add("growth-controls");
+  if(submitted){
+    if(await writeDialogue(dialogue,[
+      openings[ageIndex],
+      "你把柜台给的存根夹进红幕节目单。纸页又从旧折痕那里翘起来，旁边是你后来用铅笔写下的练习记号。",
+      preparations[ageIndex]
+    ]))continuePreparation();
+    return;
+  }
+  const year=ageYear(player.birth,player.age);
+  const checkRequirements=year>=2002
+    ?"妈妈把饭碗往旁边挪了挪：你等一下，我们先看音校官网。她找到这一期的募集要项，把屏幕转向你：报考资格、交材料的期限、考试在哪儿，一项一项看。你念，我记。"
+    :"妈妈把饭碗往旁边挪了挪，翻开学校发的募集要项：你念，我记。先看你能不能报、材料什么时候交、考试在哪儿。哪一条看不明白，明天打电话问学校。";
+  if(!await writeDialogue(dialogue,[
+    player.campusFestivalAccepted
+      ?"校园祭结束后，你还把那份上场名单夹在练习本里。到了第一次符合报考年龄的冬天，你拿着本子去问老师，音校这一期什么时候收入学申请表（愿书）。她把一份募集要项借给你带回家。"
+      :"没参加那次校园祭以后，你还是照原来的时间去练习。到了第一次符合报考年龄的冬天，老师看见你还在用旧节目单夹谱，便问你是不是想正式考一次音校，临走时借给你一份募集要项。里面夹着一张入学申请表（愿书）。",
+    "你从红幕节目单里抽出募集要项，摊在餐桌上：妈，我想报这一期。纸的一角差点碰进酱油碟，妈妈伸手把碟子挪开。",
+    checkRequirements,
+    "你念到随愿书一起交的材料。妈妈在纸上分了两栏：要请班主任帮忙的写这边，咱们自己能准备的写那边。她写完才抬头：三月考试，你学校里的功课和放学后的练习怎么排？"
+  ]))return;
+  const replies=[
+    ["把一周的安排摊给妈妈看","你把课表和练习时间写在同一张纸上。妈妈指了指周四：那天放学就去练？你顺着她的手指看过去，才发现回家的路也得算进去。"],
+    ["先说自己担心功课跟不上",`${player.name}：最近回家已经有点晚了。我怕开始备考以后，作业来不及交。\n妈妈问哪一天最难挪。你想了一会儿，把周四的练习先划掉，给功课留出一个晚上。`]
+  ];
+  dialogueChoices(dialogue,replies.map(([label])=>label),async index=>{
+    if(await writeDialogue(dialogue,[
+      replies[index][1],
+      ...familyPracticalities(player,year),
+      "饭都凉了一点。妈妈把那张清单推到你手边：你明天先去问班主任，我把会场怎么走查一下。说完，她把你的碗拿去添了一勺热汤。"
+    ]))continuePreparation();
+  });
+}
+async function showSchoolInvitation(){
+  const invitations=[
+    "千夏前两天借了你的本子抄值日表，翻到后页时看见你记的台词。她还本子时指着那页问：这段你试过跟别人一起说吗？",
+    "千夏平时会先到音乐教室开窗。前几天她在门口听见你跟着琴哼了两句，今天特意来问：你还记得副歌吗？我一直找不到人跟我唱另一句。",
+    "千夏替班上来舞蹈教室借音箱，正撞见你留在教室里练转身。她等你停稳才敲门：我想把开头那几步改成两个人一起走，你愿不愿意听我说说？"
+  ];
+  const rehearsals=[
+    ["和千夏对一句台词","千夏翻开台本，把自己的下一句遮住。你听完她的话才开口。她放下挡着台词的手，笑着在报名表上写了你们的名字。"],
+    ["和千夏试唱一小段","千夏敲着窗台给你数拍。第二遍，你们在同一个字上换气，旋律接上了。唱完，她把报名表摊给你，你在她名字旁签了字。"],
+    ["和千夏走一遍上台步点","你们拿走廊的地砖当走位标记。第一遍差点撞上，第二遍一人让出半步，正好同时停下。千夏举起报名表，你点头答应了。"]
+  ];
+  const dialogue=showDialogueScene("少年 · 校园祭邀约","学校 · 走廊","schoolHall");
+  const finishInvitation=note=>dialogueChoices(dialogue,["翻开这学期的练习表"],()=>{
+    player.note=note;
+    transitionScene("进入少年练习",render);
+  }).classList.add("growth-controls");
+  if(!await writeDialogue(dialogue,[
+    "上中学后，你还是把喜欢的那一项练了下去。校园祭开始征集节目那一周，千夏照例在放学时来找你，怀里却多了一张对折的表。",
+    invitations[player.dream],
+    "她把表摊在窗台上，指着空着的第二行说：我想报一个双人节目。你愿意和我一起参加这次校园祭吗？要是不方便，我也可以再找别人。"
+  ]))return;
+  dialogueChoices(dialogue,["答应和千夏一起参加","这次暂不参加"],async choice=>{
+    player.campusFestivalAccepted=choice===0;
+    if(!player.campusFestivalAccepted){
+      if(await writeDialogue(dialogue,[
+        "你看了看报名表上的排练时间，说这次想把放学后的时间先留给自己的练习。",
+        "千夏点点头，把表沿着原来的折痕折好：行。那你来看一场吧，我给你留节目单。"
+      ]))finishInvitation("不用为这次校园祭排练，你把空出来的放学时间留给想练的课。");
+      return;
+    }
+    if(!await writeDialogue(dialogue,[
+      "千夏把报名表收回书包：好，那第二行我给你留着。趁走廊还没人，我们先试一小段，看看哪一处最顺？"
+    ]))return;
+    dialogueChoices(dialogue,rehearsals.map(rehearsal=>rehearsal[0]),async index=>{
+      player.festivalAct=index;
+      addGains(labels.map((_,i)=>i===index?festivalRehearsalGain:0));
+      const gains=formatGains(player.gains);
+      if(await writeDialogue(dialogue,[rehearsals[index][1],gains?"校园祭邀约 · "+gains:"这次试排让你和千夏找到了配合的节奏。"])){
+        finishInvitation("交完报名表，你和千夏对了一下空着的日子。正式排练前，你还能选几项课，把刚才拿不准的地方再练一练。");
+      }
+    });
+  });
+}
+const stagePracticeMemories=[
+  [0,"你想起那场告别戏里迟迟没开口的人。侧幕外很吵，你还是等千夏抬起眼睛，才开口问她要不要再走一遍。"],
+  [1,"你想起谱上那道换气的铅笔印，把一直憋着的气吐了出去。肩膀松下来，你才发现自己也紧张。"],
+  [2,"脚跟碰到地上的胶带，你想起老师在把杆旁说的话。你先把重心放回支撑脚，站稳了，再往台口看。"],
+  [-1,"你想起礼仪课上那次重来的进门练习。先站稳，看清对面的人，然后再开口。你转过身，正对着千夏。"],
+  [-1,"你想起镜子前那次练习，把肩膀放松，又把蹭到眼角的碎发别回耳后。从台下看过去，眼神应该能看得清了。"],
+  [-1,"你认得侧幕到台口的这几步。上次练习时，你曾站在标记上，试着让最后一排的人也听见开场白。"],
+  [0,"你想起给台本留的那一拍。上回也是这样，等千夏把话说完，你才听清她真正想说什么。"],
+  [-1,"你想起自己把节目单拿远时，只剩下演员的轮廓。你朝台口退了半步，确认自己转身时，台下还能看见千夏。"],
+  [1,"你想起合唱排练时，要等最后一个字在两个人嘴里一起落稳。你把视线放回千夏身上，先听她把那口气呼完。"],
+  [2,"你想起老师把扇子扣在手心、让你先把重心送到前脚的那一遍。现在手里没有扇子，你还是悄悄数了一次起转的拍子。"]
+];
+async function firstStage(){
+  const p=player;
+  const dialogue=showDialogueScene("侧幕外，有人在等","校园礼堂 · 开演前三分钟","auditorium");
+  const alternatives=[
+    ["陪她把第一句说出来",[2,0,0,2,0],"你压低声音陪千夏念了一遍。走到台上时，她没有看观众，只看着你，把第一句完整地说了出来。","together"],
+    ["先上台，替她争取时间",[2,1,1,0,0],"你先上台，把前奏填成一段独白。千夏从侧幕走出来，比约定迟了一拍，但你给她留着位置。","solo"],
+    ["请老师把节目调到最后",[0,0,0,3,1],"老师把节目调到最后。你和千夏在空教室又排了一遍。等你们登台时，礼堂里已经有几排空座。","pause"]
+  ];
+  const act=p.festivalAct??0;
+  const practiced=stagePracticeMemories.reduce((best,[kind],index)=>{
+    const count=p.practiceCounts?.[index]??0;
+    const bestCount=p.practiceCounts?.[best]??0;
+    if(count>bestCount||(count>0&&count===bestCount&&kind===act&&stagePracticeMemories[best][0]!==act))return index;
+    return best;
+  },-1);
+  const variations=[
+    ["我一看台下，就想不起第一句了。"],
+    ["前奏一响，我就想不起自己该在哪一拍进了。","给千夏数拍，陪她一起起唱","你在侧幕轻轻敲了四下拍子。上台后，千夏看见你吸气，也跟着吸了一口气。你们一起唱出了开头。","先唱开头，给千夏留出进拍","你先唱完开头，把下一句留给千夏。她从侧幕走出来，听完你的尾音，正好接上。"],
+    ["我一看台下，就记不清第一步往哪边走了。","陪千夏走一遍开场步点","你指着脚边的地砖，陪千夏走了一遍。上台时，她先看你的落脚，再和你一起转身。","先走开场，给千夏留出位置","你先走完开场的四拍，转身时照旧让出半步。千夏跟上来，站到了你们排练时约好的位置。"]
+  ];
+  const [worry,togetherLabel,togetherNote,soloLabel,soloNote]=variations[act];
+  if(act!==0){
+    alternatives[0]=[togetherLabel,act===1?[0,2,0,2,0]:[0,0,2,2,0],togetherNote,"together"];
+    alternatives[1]=[soloLabel,alternatives[1][1],soloNote,"solo"];
+  }
+  const lines=[
+    "报名表交上去以后，你和千夏每周借一次礼堂。你在红幕节目单原来那道折角旁画了两块胶带，把你们的站位记在了长阶梯照片的下面。",
+    stagePracticeMemories[practiced]?.[1]??"你摸到口袋里露出来的节目单折角，想起最后一次排练时，千夏在台上的标记旁等你一起鞠躬。",
+    "千夏和你排了一学期的双人节目。现在她站在侧幕里，手指一直摩挲着袖口。她说："+worry,
+    "老师看了一眼表。再等下去，整场演出都要往后推。"
+  ];
+  if(await writeDialogue(dialogue,lines)){
+    dialogueChoices(dialogue,alternatives.map(choice=>choice[0]),index=>{
+      const [,gain,note,route]=alternatives[index];
+      p.firstStage=route;
+      addGains(gain);
+      p.phase=2;p.slots=1;p.performanceResult=true;p.note=note;
+      const afterShow={
+        together:[
+          "下台时，千夏碰了碰你的袖口：刚才我一抬头，你还在等我，我就敢把那句说完了。",
+          "下台时，千夏用手指敲了四下你的手背：刚才我听不清伴奏，倒是记得你在侧幕给我的四拍。",
+          "下台时，千夏低头踩了踩走廊的地砖：那一步我看见你先落脚，后来就都想起来了。"
+        ][act],
+        solo:"下台后，千夏把你们的站位图翻出来：刚才你留给我的那个位置，我从侧幕就看见了。",
+        pause:"收拾礼堂时，千夏把你落在排练室的节目单递过来：谢谢你陪我又排那一遍。最后一排也有人拍手，你听见了吗？"
+      };
+      render({performanceReveal:true,afterShow:afterShow[route]});
+    });
+  }
+}
+
+const examRounds=[
+  ["第一试 · 面试","工作人员把门打开，你在门边等自己的号码。",.3],
+  ["第二试 · 面试、歌唱与舞踊","你在宝冢音校的复试报到处递上准考证。等候时，隔壁教室有人弹了一个起音。你摸了摸袋子里的舞鞋，确认两只都在。",.5],
+  ["第三试 · 最终面试","你再次来到宝冢音校。工作人员叫到你的号码，你敲门进去。考官把愿书翻到第一页，示意你坐下。",.2]
+];
+const examPracticeTips=[
+  "可以选「和朋友对戏」，练习简短的自我介绍，再用一件亲身经历回答为什么想报考。",
+  "可以选「上声乐课」练起音和换气，再选「练芭蕾」练转身和落点。",
+  "可以选「和朋友对戏」，请搭档模拟考官追问，练习讲清自己想演什么角色、入学后想怎么练。"
+];
+function firstPerformanceAnswer(p){
+  const memory=[
+    "演员开口前停了一下。我本来在猜她下一句会说什么，后来先注意到她一直看着对面的人。那一秒我到现在都记得。",
+    "我记得最后一个音停下来以后，还有一小会儿听不见掌声。我回家哼那段，才发现我最想听的，其实是她唱完以后留的那点安静。",
+    "我盯着大阶梯最下面那一级。两个人牵着手往下走，谁也没低头，鞋尖却在同一拍落地。我一直想知道，她们是怎么练到那么齐的。"
+  ][p.dream]??"我记得谢幕时两个人松开手，却在同一刻回身。我回家后还在想，她们排过多少遍才会有那个默契。";
+  const start={
+    theater:"八岁那年，妈妈第一次带我去剧场。节目单一直摊在膝上，我都忘了翻页。",
+    film:"八岁那年，我在家第一次看宝冢的演出影像。妈妈来叫我吃饭，我把谢幕那一段倒回去，又看了一遍。"
+  }[p.takarazukaEncounter]??"八岁那年，我第一次看宝冢的演出。到了谢幕，我还舍不得移开眼睛。";
+  const practice=["对着镜子练开口前的停顿","坐在床沿哼那段旋律","扶着栏杆练落脚的拍子"][p.dream]??"把记得最清楚的那一小段试了一遍";
+  return [`${start}${memory}后来开始练习，我才真的想来这里，学学她们怎么把那一小段做好。`,"考官从表上抬起眼：那你后来先练了什么？",`${p.name}：那天回家，我就${practice}。`];
+}
+function firstPracticeAnswer(p){
+  const memory=[
+    "第一次练台词，我站在家里的镜子前。前两遍都说得很急，一说完就去看自己的表情。第三遍我先看着镜子里的人，想清楚这句话为什么非得说给她听，才开口。",
+    "第一次试着唱谢幕那段，我就坐在床沿。唱到最高的音，声音一下轻了。后来我把前一句和那个高音分开练，才听出来自己前一句就把气用光了。",
+    "第一次练，是在家里楼梯口。我扶着栏杆，学着让脚在那一拍落地。第一遍踩得太响，第二遍抢了半拍，第三遍我在心里数到四，才听见鞋底刚好碰到台阶。"
+  ][p.dream]??"第一次练完，我以为大家只会记得我错在哪儿。回家又试了一遍，才发现自己其实知道哪一拍该慢下来。";
+  return [`${memory}第二天没人催我，我还是想再试。后来去上课，我才知道，有人能听出我自己听不出来的地方。我就是那时候开始想来这儿学的。`,"考官：现在遇到做不顺的地方，你还会停下来从头找吗？",`${p.name}：会。有时候只练前面那两拍。`];
+}
+const examConversations=[
+  [
+    [["考官朝场地中央点了点头：请报上你的姓名，然后说说你是从什么时候开始想来这里的。"],[
+      ["从第一次看见宝冢讲起",firstPerformanceAnswer],
+      ["从自己第一次练习讲起",firstPracticeAnswer]
+    ]]
+  ],
+  [
+    [["考官问：最近一次练习，有哪一处是你自己发现问题、自己改过来的？"],[
+      ["说说一次声乐练习",[
+        "有一回唱到第二行末尾，我总把最后一个字唱得很短。老师让我先把歌词读一遍，我才发现自己为了赶拍，把该换气的地方也跳过去了。我在前一行句尾画了个小逗号，先慢速唱两行。后来回到原速，我还能把那个字唱完整，下一句也进得去。",
+        "考官请你把谱摊开。你翻到折过角的那页，指给她看。"
+      ]],
+      ["说说一次舞步练习",p=>[
+        "我练一个向右的转身，最后总多迈半步。原先以为是转得太慢，后来对着镜子把动作拆开，才看见左脚还压着地，重心没交到右脚。我先停掉音乐，练第二拍站上右脚，到第三拍才转。再跟音乐走，第四拍就能站回原来的位置。",
+        "考官：你现在怎么确认自己站稳了？",
+        `${p.name}：停住以后，我还能把空着的脚抬起来。`
+      ]]
+    ]],
+    [["伴奏老师试了一个音，说：准备好了就给我一个眼神，我们从第一句开始。"],[
+      ["向伴奏老师点头，唱出第一句","你听清了前奏才开口。唱完最后一个字时，伴奏还在往前走，你站稳，等它结束。",false]
+    ]],
+    [["舞踊老师示范完动作，退到地标旁：先记住脚下的顺序。听到起拍，就走给我看。"],[
+      ["听准节拍，完成动作","你跟着拍子转过身，最后一步踩回了标记附近。老师在你站定后才示意可以下场。",false]
+    ]]
+  ],
+  [
+    [["考官问：如果进了学校，你想成为怎样的演员？当练习跟不上时，你打算怎么做？"],[
+      ["说出自己的舞台志向",p=>[
+        "我想演一个就算只出场一小会儿，观众也知道她为什么非来不可的人。比如她赶来送别，嘴上只说一路平安，观众也能看出来她其实还有一句话没说。",
+        "考官：那搭档今天的停顿比昨天长呢？",
+        `${p.name}：我想先听完她那一句，等她抬头再说。如果排练里总把握不住，我就请老师看一遍，回去把开口前那几拍单独练。`
+      ]],
+      ["说出自己想做的准备",[
+        "如果课上跟丢了，我会先记下是从第几拍开始的。下课问老师我落下的是走位，还是前一拍就没站稳。晚一点再把那两拍接回整段，第二天请同学和我一起走一遍。我希望有一天，排一段双人戏时，搭档知道她往前走一步，我会在该在的地方。",
+        "考官把愿书合上，请你等候公布结果。"
+      ]]
+    ]]
+  ]
+];
+const retryExams=[
+  {
+    openings:["门外排着候考的队伍。工作人员低头核对名单，叫到你时，你把号码牌扶正。","伴奏老师正在翻谱。你站到钢琴边，等她选定这一轮的起音。","你坐下后，考官停了一会儿才翻开资料。桌上有一张你刚递交的简历。"],
+    questions:[
+      ["考官问：这一次来之前，你改了哪一个练习习惯？","说说自己调整过的练习","以前练到不顺的地方，我就把整段从头来一遍。现在我先把那两拍挑出来，慢慢走顺了，再接回前后。"],
+      ["考官问：刚才候场有点吵，你是怎么让自己听清音乐的？","说说候场时听的节拍","我先跟着脚下的拍子数到四。等伴奏一起来，我就听第一个重音，能听出来它和我刚才数的拍子差在哪儿。"],
+      ["伴奏老师提出把最后一行单独唱一遍，从她给的音开始。","听起音，唱最后一行","你把手从裙边松开，听准起音才进来。最后一个音比刚进门时稳得多。",false],
+      ["舞踊老师把起点移到窗口一侧，请你从另一边做同样的组合。","从另一侧起步","你先确认起步是哪只脚，再跟上拍子。转过来之后，镜子里的方向终于没有把你带偏。",false],
+      ["考官问：如果有一天总分不到你想演的角色，你还愿意做什么？","说说想先学会的事",p=>p.firstStage
+        ?"校园祭上，千夏在侧幕里等着我接下一句。我想先学会在台上接稳别人的话。分到的台词少，也有这件事能练。"
+        :"哪怕只有一句台词，我也想先听清搭档上一句是怎么说的。她要是今天说得慢了些，我也等她说完再接。"]
+    ]
+  },
+  {
+    openings:["工作人员让你先把厚外套放在椅背上。里面很安静，你听见自己走近地标的脚步。","今天的试场把两把椅子移到了钢琴旁。你等上一位考生离开，才把谱放上去。","第三试门口有人把脚步放得很轻。叫到你时，考官正把水杯挪到桌角。"],
+    questions:[
+      ["考官问：如果只准带一样东西去排练，你会带什么？","从自己的排练本说起",[
+        "我的排练本。上回我老抢着进，就在那句旁边画了条横线。再翻到那儿，我记得该停一拍。","考官把本子往自己这边挪了挪，看了看那个记号。"
+      ]],
+      ["考官问：如果搭档把动作做快了，你要跟着改拍子吗？","说说自己会先听什么","我先听音乐，再看她的脚落在哪儿。还有余地的话，我给她留半步，等她一起回来。"],
+      ["伴奏老师把速度放慢了一点：先唱两小节，我再和你一起往下走。","在慢速伴奏里唱两小节","你听着伴奏落下，再把乐句接住。到要换气的时候，还留得出一点余量。",false],
+      ["舞踊老师让你把刚才组合的结尾单独做一次。","练完组合的最后两步","你把最后两步放慢，等脚掌踩实才抬眼，结束的姿势稳住了。",false],
+      ["考官问：这一路练下来，谁给过你一句你到现在还记得的话？","说说家人或朋友的提醒",["有次我练完回家，妈妈问我今天到底卡在哪儿。以前她问累不累，我总说还好。那天我坐下来，跟她说了很久。","考官听完，把那页资料翻了过去。"]]
+    ]
+  },
+  {
+    openings:["你在等候席把号码默念了一遍，起身时发现自己已经不需要再低头确认。","门口传来琴声。你把谱本翻到今天那页，等工作人员示意才走进去。","考官示意你坐近一些。你发现手边的纸已经被握得微微发热。"],
+    questions:[
+      ["考官问：你今天最想让我们从哪件小事认识你？","说一件自己真正做过的小事","有次练到打扫教室的人来关灯，我还没把那段排完。回去路上我差点想算了。第二天我早到十分钟，又把它从卡住的地方接了下去。"],
+      ["考官问：如果刚才那一段没有发挥好，接下来你会怎么做？","说出自己的调整办法","我会先听伴奏，找回自己丢的那一拍。剩下的先走完，回去再想刚才是哪里漏了。"],
+      ["伴奏老师说：这句唱完之后留一个空拍，我想听你怎么处理下一句的起音。","唱完一句，在空拍里换气","你让那一拍真的空下来。第二句起时，伴奏老师刚好抬眼看向你。",false],
+      ["舞踊老师请你把开场的四拍和谢幕的四拍接成一个短段。","把两个四拍接起来","你在半段之间没有停下来找方向，脚步自然落到了谢幕的地标上。",false],
+      ["考官问：离开考场之后，你最想和谁说一句话？","说出自己想见的人","我想先给家里打个电话。我出门时跟妈妈说了不用等我吃饭，不过现在我想告诉她，我能赶回去。"]
+    ]
+  }
+];
+const specialtyDiscussions=[
+  [
+    "一位考官翻回面试记录：「我追问她的时候，她停了一下才接话。那一下，我看得出来她是真的在听。」",
+    "另一位考官在纸上圈了一笔：「让她跟不同的人搭几次戏，看看换一个搭档，她还能不能把那句接得这么自然。」"
+  ],
+  [
+    "声乐考官指着复试的谱子：「这一句过了换气点，声音还是稳的。她收最后一个字的时候，伴奏还听得清楚。」",
+    "旁边的考官把谱移近了些：「我也记了那句。以后换一首离她习惯的音域远一点的曲子，还可以看看她怎么处理。」"
+  ],
+  [
+    "舞踊考官翻到复试那页：「示范只走了一遍。她转过来以后就找回了方向，最后一拍也站住了。」",
+    "另一位考官用笔点了点节拍：「单人做得清楚。要是换成两个人一起走，我还想看看她肯不肯给对方留半步。」"
+  ],
+  [
+    "一位考官说：「她答完以后没有急着起身。我开口问下一句，她就把手里的材料先放下，再转过来听。」",
+    "另一位考官点点头：「我注意到她从进门到告别都很从容。以后排练赶时间，也能把这份从容留住就好了。」"
+  ],
+  [
+    "坐在长桌另一端的考官说：「她刚才抬头看过来的时候，我坐这么远也看得清表情。低头听下一句，神情也跟着变了。」",
+    "另一位考官说：「我也记住了那一眼。以后站得更远，还要看她能不能让后排也读懂角色的意思。」"
+  ]
+];
+function currentExamScript(round){
+  const retry=retryExams[player.attempts.length-1];
+  if(!retry)return examConversations[round];
+  const range=round===0?[0,1]:round===1?[1,4]:[4,5];
+  return retry.questions.slice(...range).map(([question,action,answer,spoken])=>[[question],[[action,answer,spoken]]]);
+}
+function examOpening(round){
+  const opening=retryExams[player.attempts.length-1]?.openings[round]??examRounds[round][1];
+  return round===1&&ageYear(player.birth,player.age)>=2020
+    ?"第一试过去几天，到了复试报到的日子。"+opening
+    :opening;
+}
+async function takeExamRound(){
+  const round=player.examRound;
+  const dialogue=showDialogueScene(examRounds[round][0],"",round===1?"practicalExam":"school");
+  for(const [lines,answers] of currentExamScript(round)){
+    if(!await writeDialogue(dialogue,lines))return;
+    const index=await new Promise(resolve=>dialogueChoices(dialogue,answers.map(answer=>answer[0]),resolve));
+    const [,response,spoken=true]=answers[index];
+    const reply=typeof response==="function"?response(player):response;
+    const [first,...rest]=Array.isArray(reply)?reply:[reply];
+    if(!await writeDialogue(dialogue,[spoken?`${player.name}：${first}`:first,...rest]))return;
+  }
+  if(round===examRounds.length-1){
+    const [highest,runnerUp]=[...player.scores].sort((a,b)=>b-a);
+    if(highest>=specialtyMinimum&&highest-runnerUp>=specialtyDiscussionLead){
+      const discussion=specialtyDiscussions[player.scores.indexOf(highest)];
+      if(!await writeDialogue(dialogue,[
+        "你起身道谢，带上门。考官把复试的记录放回桌上，接着谈起你。",
+        ...discussion
+      ]))return;
+    }
+  }
+  dialogueChoices(dialogue,["等本轮结果公布"],gradeExamRound).classList.add("growth-controls");
+}
+function gradeExamRound(){
+  const p=player,round=examRounds[p.examRound],year=ageYear(p.birth,p.age);
+  const accepted=Math.random()<Math.pow(admissionChances[p.attempts.length],round[2]);
+  transitionScene("到了结果公布的时候",()=>showExamResult(year,accepted));
+}
+const dailySportsAdmissions="https://www.daily.co.jp/gossip/2024/03/27/0017476459.shtml";
+const admissionsByCohort={
+  88:[1066,50],89:[973,50],90:[988,50],91:[1020,50],92:[1066,50],
+  93:[984,50],94:[963,47],95:[863,45],96:[854,40],97:[1106,40],
+  98:[1028,40],99:[940,40],100:[924,40],101:[881,40],102:[1065,40],
+  103:[1063,40],104:[1079,40],105:[1042,40],106:[965,40],107:[915,40],
+  108:[852,40],109:[697,40],110:[692,40],111:[612,40],112:[480,40],
+  113:[470,40,"https://www.youtube.com/watch?v=Xt7I1Ifbk3w"],
+  114:[422,40,"https://www.sun-tv.co.jp/suntvnews/news/2026/03/29/93465/"]
+};
+const defaultSimulatedCohortSize=40;
+function simulateAdmissionRank(p,year){
+  const period=cohort(year);
+  const historicalSize=admissionsByCohort[period]?.[1];
+  const size=historicalSize??defaultSimulatedCohortSize;
+  const progress=(total(p.scores)-admissionTotalMin)/(admissionTotalMax(p.attempts)-admissionTotalMin);
+  const position=size-Math.round(Math.max(0,Math.min(1,progress))*(size-1));
+  return {period,position,size,hasHistoricalSize:historicalSize!==undefined};
+}
+function admissionRankSummary({period,position,size,hasHistoricalSize},{showHistoricalSize=true}={}){
+  const group=hasHistoricalSize?(showHistoricalSize?` · 本期录取 ${size} 人`:""):` · 模拟录取名单 ${size} 人`;
+  return `<p class="admission-summary"><strong>第 ${period} 期</strong> · 入学考试名次（游戏模拟） · <strong>第 ${position} 名</strong>${group}</p>`;
+}
+function admissionSummary(year){
+  const period=cohort(year);
+  const data=admissionsByCohort[period];
+  if(!data){
+    if(period===115) return '<p class="muted">实际录取人数与录取率尚未公布。<a href="https://www.tms.ac.jp/guidance/examination.html">学校考试公告</a></p>';
+    return '<p class="admission-summary">实际录取人数与录取率暂无可核实的历史记录。</p>';
+  }
+  const [examined,admitted,source=dailySportsAdmissions]=data;
+  const rate=(100*admitted/examined).toFixed(2);
+  return `<p class="admission-summary">实际录取 <strong>${admitted} 人</strong> · 受考 ${examined.toLocaleString("zh-CN")} 人 · 录取率 <strong>${rate}%</strong> · <a href="${source}">数据来源</a></p>`;
+}
+// Each row follows one year's three rounds, with separate text for the two ways of checking results.
+const examResultOpenings={
+  onsite:[
+    [
+      "第一次等榜，你比通知上的时间早到了一刻钟。门边的人渐渐多起来，工作人员把板子立好，示意大家留出一条路。",
+      "你带着复试时用过的谱来等放榜。告示栏旁有人低声念着号码，你把谱往怀里收了收，侧身让她们过去，才走到前面。",
+      "正门开着，你却在门柱外停了一步。告示栏上换了写着录取字样的榜板，你把准考证从夹层里抽出来，走近了些。"
+    ],[
+      "今年你认得去正门的路。转弯前，你把准考证从包底挪到外袋。等走到告示栏前，人群刚好散开了一点。",
+      "你陪一个刚出考场的人走到正门。路上你们还在说伴奏的最后一拍，到了放榜处，她看了看手里的准考证，两个人都安静下来。",
+      "门口有人刚从榜板前退开，说想快点去告诉家里。你侧身让她过去，再转过来，面对门柱旁的录取榜。"
+    ],[
+      "夜里下过雨，正门前只剩几块没干的石砖。你认出去年站过的位置，顺着队伍又往前走了两步。",
+      "等复试放榜时，你把谱装回透明夹，才发现那页折过的角又翘了起来。你用掌心压平它，抬头看向告示栏。",
+      "你本来答应看完就回家报信。到了正门，却没有催前面的人。她看得很慢，你站在她身后，等她把那一列读完。"
+    ],[
+      "这次你没有提早到校。走到正门时，第一批来看榜的人已经往外走。你逆着人流走了几步，找到门柱旁的那块板。",
+      "复试放榜前，你到路边喝了几口水。听见正门那边传来挪动挡栏的声响，你拧好瓶盖，才拿着准考证过去。",
+      "这是你最后一次拿着准考证走到校门口。你摸到证件上那道已经压白的折角，把它摊平，再抬头看榜。"
+    ]
+  ],
+  online:[
+    [
+      "你把学校发的链接提前打开，等公布时间跳到整点才刷新。查询入口终于亮了，你把准考证往屏幕旁推了推。",
+      "回家后，谱本还靠在椅边。你正要收起它，想起复试查询已经开放，便从谱页里抽出准考证。",
+      "家里人把桌子让给你，去厨房收拾碗筷。你打开最终录取查询，把准考证翻到印着番号的那一面。"
+    ],[
+      "你从收藏夹找到了学校网站。页面还是去年的样子，只有考试日期变了。你核对了今年的入口，才把鼠标移过去。",
+      "等的那几分钟，你又在桌面上轻轻打了两遍复试的拍子。手机屏幕一亮，你停住手，点开查询通知。",
+      "电脑旁放着妈妈端来的水。她没有问你什么时候查，只说水凉了就换一杯。你坐下来，在官网上找到最终结果那一栏。"
+    ],[
+      "你把鞋晾在玄关，进屋才看到手机上的提醒。准考证还在外套里，你回去取了一趟，再打开网站。",
+      "复试结束后你没急着翻谱。查询开放时，你把练习本合上，腾出桌面，只留下手机和准考证。",
+      "你原本已经点开和千夏的聊天窗口。查询时间到了，你先把对话框关掉，切回学校那一页。"
+    ],[
+      "你已经记得查询入口在网页的哪一栏。这回还是把准考证拿了出来，坐到桌边，一位一位核对。",
+      "复试那天用过的发夹还放在桌上。你把它挪到一边，打开查询页，发现自己的手指一直搭在证件的边角。",
+      "离最后一次结果公布还有一分钟时，你在桌前坐定。钟走到整点，屋里没什么动静。你刷新页面，看到入口已经开放。"
+    ]
+  ]
+};
+async function showExamResult(year,accepted){
+  const p=player;
+  const round=p.examRound;
+  const roundName=examRounds[round][0].split(" · ")[0];
+  const finalRound=round===examRounds.length-1;
+  const continues=accepted&&!finalRound;
+  const online=year>=2020;
+  const identity=Array.from(p.birth+p.name).reduce((value,letter)=>(31*value+letter.codePointAt(0))%6000,0);
+  const number=2000+(identity+137*year)%6000;
+  const dialogue=showDialogueScene(roundName+" · "+(online?"网上查成绩":"现场放榜"),online?"学校官网 · 合否查询":"宝冢音校 · 正门",online?"homeRoom":"examGate");
+  dialogue.classList.add("exam-results");
+  dialogue.setAttribute("aria-label",online?"网上查询考试结果":"考试放榜");
+  const openings=online?examResultOpenings.online:examResultOpenings.onsite;
+  if(!await writeDialogue(dialogue,[openings[p.attempts.length][round]]))return;
+  followDialogue(dialogue,()=>dialogue.insertAdjacentHTML("beforeend",`<p class="exam-ticket">准考证番号 <strong>${number}</strong></p>
+    <div class="exam-board${online?" exam-online":""}">
+      <div class="exam-board-paper" aria-hidden="true"></div>
+      ${online?"":'<span class="exam-board-leaf top" aria-hidden="true"></span><span class="exam-board-leaf bottom" aria-hidden="true"></span>'}
+      <button class="exam-board-open" type="button"><strong>${online?"合否查询":finalRound?"录取榜":"合格榜"}</strong><span>${online?"查询我的结果":"查看现场榜单"}</span></button>
+    </div>`));
+  const board=dialogue.querySelector(".exam-board");
+  const paper=board.querySelector(".exam-board-paper");
+  const open=board.querySelector(".exam-board-open");
+  await new Promise(resolve=>open.addEventListener("click",resolve,{once:true}));
+  const offsets=[[-74,-51,-25,-14,-6,8,31,57,68],[-74,-25,-6,8,31,57,68],[-74,-25,-6,8,31,68]][round];
+  const numbers=offsets.map(offset=>number+offset);
+  if(accepted)numbers.push(number);
+  numbers.sort((a,b)=>a-b);
+  const verdict=online
+    ?`受验番号 ${number} · ${accepted?finalRound?"录取":"合格":"未通过"}`
+    :accepted?`你的番号 ${number} 在名单上。`:"名单上没有你的番号。";
+  paper.innerHTML=`<strong class="exam-board-label">${online?"查询结果":finalRound?"录取番号":"合格番号"}</strong>
+    ${online?"":`<ul class="exam-board-numbers" aria-label="名单节选">${numbers.map(entry=>`<li${entry===number?' class="own-number" aria-label="'+number+'，你的番号"':""}>${entry}</li>`).join("")}</ul>`}
+    <p class="exam-verdict" tabindex="-1">${verdict}</p>`;
+  void playStageSound("notice");
+  open.remove();
+  board.classList.add("is-open");
+  const flaps=[...board.querySelectorAll(".exam-board-leaf")];
+  await Promise.allSettled(flaps.flatMap(flap=>flap.getAnimations().map(animation=>animation.finished)));
+  if(!dialogue.isConnected)return;
+  paper.removeAttribute("aria-hidden");
+  paper.querySelector(".exam-verdict").focus({preventScroll:true});
+  if(continues){
+    const secondRound=round===0;
+    const notice=secondRound
+      ?year===2027
+        ?"复试在宝冢音校，3 月 25 日和 26 日分批举行。你照着通知，把自己那一场的集合时间和要带的东西抄进练习本。"
+        :"你接着看复试通知。地点是宝冢音校。你把复试日期和集合时间写进练习本，回去才发现自己连集合地点也抄了两遍。"
+      :year===2027
+        ?"最终面试是 3 月 28 日，在宝冢音校。你把那张用了两次的准考证放回包里，睡前又看了一眼集合时间。"
+        :"你确认了最终面试的日期和集合时间。回去以后，你把准考证和要带的材料放在一起，等到通知上的日子再去报到。";
+    if(!await writeDialogue(dialogue,[notice]))return;
+    const nextDay=secondRound?"到了复试当天":"到了最终面试当天";
+    dialogueChoices(dialogue,[nextDay],()=>{
+      p.examRound++;
+      p.note=examOpening(p.examRound);
+      transitionScene(nextDay,render,true);
+    }).classList.add("growth-controls");
+    return;
+  }
+  const record=year+" 年 3 月 · 第 "+cohort(year)+" 期 · "+(accepted?"录取":"未通过"+roundName);
+  if(accepted) p.admissionRank=simulateAdmissionRank(p,year);
+  p.attempts.push(record);
+  if(accepted)followDialogue(dialogue,()=>dialogue.insertAdjacentHTML("beforeend",admissionRankSummary(p.admissionRank,{showHistoricalSize:false})+admissionSummary(year)));
+  if(!accepted){
+    const tip=p.age===lastExamAge?"这已经是最后一次报考。可以记下这次最想再练的一段，留给今后的排练。":examPracticeTips[round];
+    followDialogue(dialogue,()=>dialogue.insertAdjacentHTML("beforeend",`<p class="exam-practice-tip"><strong>练习提示</strong> · ${tip}</p>`));
+    dialogueChoices(dialogue,[online?"去告诉妈妈":"回家告诉妈妈"],()=>transitionScene(online?"走到餐桌旁":"回家路上",()=>showExamSetback(online))).classList.add("growth-controls");
+    return;
+  }
+  dialogueChoices(dialogue,["给千夏发消息"],()=>{
+    p.result="pass";
+    p.note=online?"你盯着屏幕上的「录取」看了一会儿，又核对了一遍号码，才给千夏发消息。":"你的编号出现在名单上。你重读一遍，给千夏发了消息。";
+    p.endingReply=({
+      together:(["她回你：这一次，第一句要你自己说啦。","她回你：还记得我等你给我数四拍吗？这次，我在台下等你开口。","她回你：那天我看着你的脚才敢转身。下次我坐前排，好好看你跳。"])[p.festivalAct??0],
+      solo:"她回你：这次换我在台下，等你走出来。",
+      pause:"她回你：下次演出记得给我留一张票。我会从第一场看到最后。"
+    }[p.firstStage]||"你把手里的纸慢慢展开。");
+    transitionScene("继续剧情",render);
+  }).classList.add("growth-controls");
+}
+async function showExamSetback(online){
+  const p=player;
+  const lastChance=p.age===lastExamAge;
+  const dialogue=showDialogueScene("回家以后","家中 · 餐桌","homeDinner");
+  const opening=lastChance
+    ?online
+      ?"你又核对了一次号码。桌边还搁着一本没用完的备考本，你翻到空白页，下意识想给下一次练习留个日期，笔落下去才想起，明年已经不能报名了。你把本子合上，出去告诉妈妈：我没通过。"
+      :"你把名单从头看到尾，又从尾看到头。回家路上经过文具店，你下意识想买一本新的备考本，走到门口才想起，明年已经不能再报名了。进了家门，你对妈妈说：我没通过。"
+    :online
+      ?"你把页面刷新了一次，结果还是一样。你在给妈妈的消息框里打了好几行，最后全删了。走到餐桌旁，你把准考证攥在手里，只说了一句：妈，我没通过。"
+      :"你把准考证举到和榜单一样高，又逐位核对了一次。等身后的人走近，你把准考证折回口袋里。回家的车上你想了好几种开口的办法，到了门口，还是只说了一句：妈，我没通过。";
+  if(!await writeDialogue(dialogue,[
+    opening,
+    "妈妈把筷子搁在碗沿，等你坐下。你说：这几天我连上学路上都在背要说的话。现在一闭眼，还是考场那扇门。",
+    "妈妈把那碗汤往你手边推了推：你等了这么久，难过也得有几天。汤还热，你先喝两口。想说的时候，我在这儿听。"
+  ]))return;
+  const finish=note=>transitionScene("另一束光",()=>{
+    p.result="end";
+    p.examRound=undefined;
+    p.note=note;
+    render();
+  });
+  if(lastChance){
+    if(!await writeDialogue(dialogue,[
+      "你说：要是还能再考一次，我大概还是会去。妈妈轻轻应了一声。你捧着碗，把考场里最想重来的一小段慢慢讲给她听。"
+    ]))return;
+    dialogueChoices(dialogue,["走过这个春天"],()=>finish("过了几天，你把准考证夹进那本红幕节目单。千夏问你周末要不要去看戏，你翻出两个人都空着的那天，给她回了消息。")).classList.add("growth-controls");
+    return;
+  }
+  if(!await writeDialogue(dialogue,[
+    "过了几天，你从练习本里取出准考证。妈妈把你的杯子放回桌上，问：要是再有一年，你想把时间花在哪儿？"
+  ]))return;
+  dialogueChoices(dialogue,["明年再考一次","我决定不再报考"],async index=>{
+    const retry=index===0;
+    const lines=retry?[
+      `${p.name}：我还是想再试一次。等过了这个周末，我想找老师听听我准备的那一段，看看能从哪儿改起。`,
+      "妈妈说：好。你问好了时间告诉我，咱们再一起看看怎么排。"
+    ]:[
+      "你把准考证放在桌上。",
+      `${p.name}：这几天我想过了。我还是喜欢看戏，也想问问千夏愿不愿意陪我排一段。明年的愿书，我决定不寄了。`,
+      "妈妈点了点头：好，我听见了。等你们排了新节目，记得告诉我哪天演。"
+    ];
+    if(!await writeDialogue(dialogue,lines))return;
+    if(retry){
+      dialogueChoices(dialogue,["开始新一年的练习"],()=>transitionScene("进入下一年",()=>{
+        nextYear();
+        p.note="你翻到练习本的新一页，把想请老师听的那一段抄在最上面。下面留了几行空白，等见到老师再写。";
+        render();
+      },true)).classList.add("growth-controls");
+    }else{
+      dialogueChoices(dialogue,["收起准考证"],()=>finish("周五放学，千夏拿着两张复印的台词在走廊等你。她问你想念哪一段。你挑了一页，把下次排练的时间写在了页角。")).classList.add("growth-controls");
+    }
+  }).classList.add("growth-controls");
+}
+function render({practiceChange,performanceReveal=false,afterShow}={}){
+  const p=player,year=ageYear(p.birth,p.age);
+  const round=examRounds[p.examRound];
+  const pending=trainingScenes[p.pendingActivity];
+  const completed=trainingScenes[p.completedActivity];
+  const activity=p.pendingActivity??p.completedActivity;
+  const activeTraining=pending||completed;
+  const trainingStory=activeTraining?practiceStory(activity,Math.max(0,(p.practiceCounts?.[activity]??0)-Number(Boolean(completed)))):null;
+  const growthScene=["takarazuka","schoolWalk","winterWalk"];
+  const trainingStage=["童年启蒙","少年练习","考前准备"][p.phase];
+  const headings=["童年 · 第一项兴趣","少年 · 放学以后",round?round[0]:p.applied?"考前准备 · "+year+" 年":p.slots?"冬季 · 考前准备":"冬季 · 提交愿书"];
+  const ending=p.result==="pass"?"录取 · 第 "+cohort(year)+" 期":p.result?"另一束光":"";
+  game.innerHTML=`<h1>${ending||(activeTraining?activities[activity][0]:p.performanceResult?"第一次登台":headings[Math.min(p.phase,2)])}</h1>
+  <div class="scene-dialogue" role="region" aria-label="剧情对话" tabindex="0"></div>${art("")}`;
+  const dialogue=game.querySelector(".scene-dialogue");
+  const controls=document.createElement("div");
+  controls.className="story-actions";
+  controls.hidden=true;
+  placeSceneHeading();
+  if(p.performanceResult){
+    controls.insertAdjacentHTML("beforeend",'<div class="controls training-controls"><button class="primary" data-after-performance>带着募集要项回家</button></div>');
+  }else if(pending){
+    controls.insertAdjacentHTML("beforeend",`<div class="controls training-controls"><button class="primary" data-practice>${trainingStory.action}</button><button data-training-menu>选择其他课程</button></div>`);
+  }else if(completed){
+    const gains=practiceGainChips(p.gains);
+    const toInvitation=p.phase===0&&!p.slots;
+    const returnLabel=toInvitation?"进入校园祭邀约":p.slots?"继续练习":p.phase===2&&!p.applied?"选择是否提交愿书":"查看练习成果";
+    if(p.didExtraPractice&&gains)controls.insertAdjacentHTML("beforeend",`<p class="practice-feedback"><span>本次练习合计</span>${gains}</p>`);
+    controls.insertAdjacentHTML("beforeend",`<div class="controls training-controls growth-controls">${p.didExtraPractice?"":`<button data-extra-practice>${trainingStory.extraAction}</button>`}<button class="primary" ${toInvitation?"data-next":"data-training-menu"}>${returnLabel}</button></div>`);
+  }else if(!p.result && round){
+    controls.insertAdjacentHTML("beforeend",'<div class="controls"><button class="primary" data-round>参加本轮考试</button></div>');
+  }else if(!p.result){
+    const gains=practiceGainChips(p.stageGains);
+    const canApply=qualifiesForAdmission(p);
+    let trainingNext="";
+    if(!p.slots){
+      if(p.phase<2){
+        const label=p.phase===0?"进入校园祭邀约":p.campusFestivalAccepted?"到礼堂和千夏会合":"带着募集要项回家";
+        trainingNext=`<div class="controls growth-controls"><button class="primary" data-next>${label}</button></div>`;
+      }else if(p.applied){
+        trainingNext='<div class="controls"><button class="primary" data-exam>去考场报到</button></div>';
+      }else{
+        trainingNext=`<div class="controls">${canApply?`<button class="primary" data-apply>寄出第 ${cohort(year)} 期愿书</button>`:""}<button data-next>${p.age===lastExamAge?"结束报考篇":"今年先不报考"}</button></div>`;
+      }
+    }
+    controls.insertAdjacentHTML("beforeend",`<section>
+    ${p.slots?`<h2>你想精进哪项能力？</h2><p>${trainingStage} · 还可安排 ${p.slots} 次练习</p>
+    <div class="actions">${activities.map(([name,gain],i)=>`<button data-action="${i}">${name}<br><small>${formatGains(availableGains(p,trainingGain(gain,p.dream)))||"巩固练习"}</small></button>`).join("")}</div>`:
+    `<p class="practice-feedback"><span>${trainingStage}</span>${gains||"巩固了已有的能力"}</p>${p.phase===2&&p.applied?"<p>愿书已提交。考试在 3 月举行。</p>":""}`}
+    ${trainingNext}</section>`);
+  }
+  const sceneKind=activeTraining?activeTraining[0]:p.performanceResult?"auditorium":round?(p.examRound===1?"practicalExam":"school"):growthScene[p.phase];
+  const scene=game.querySelector(".scene-art");
+  paintScene(scene,sceneKind);
+  if(completed)scene.dataset.trainingMotion=completed[3];
+  if(practiceChange){
+    const feedback=document.createElement("p");
+    feedback.className="practice-feedback";
+    feedback.setAttribute("role","status");
+    feedback.innerHTML=practiceGainChips(practiceChange)||"这次练习巩固了已有的能力。";
+    const remaining=document.createElement("span");
+    remaining.textContent="剩余练习 "+p.slots+" 次"+(p.didExtraPractice?" · 加练未消耗次数":"");
+    feedback.append(remaining);
+    dialogue.append(feedback);
+  }
+  if(performanceReveal){
+    void playStageSound("stage");
+    scene.classList.add("first-stage-light");
+    const petals=document.createElement("div");
+    petals.className="feature-motion stage-result-petals";
+    petals.setAttribute("aria-hidden","true");
+    addPetals(petals,12);
+    scene.append(petals);
+  }
+  if(p.result==="pass"&&p.admissionRank){
+    controls.insertAdjacentHTML("beforeend",admissionRankSummary(p.admissionRank));
+  }
+  if(p.result)controls.insertAdjacentHTML("beforeend",'<button data-restart>创建新角色</button>');
+  dialogue.focus({preventScroll:true});
+  const lines=pending?trainingStory.lines:p.note?[p.note]:[];
+  if(afterShow)lines.push(afterShow);
+  if(p.result==="pass") lines.push(p.endingReply,"第一章完");
+  writeDialogue(dialogue,lines,performanceReveal?850:320).then(done=>{
+    if(done)followDialogue(dialogue,()=>{
+      controls.hidden=false;
+      dialogue.append(controls);
+    });
+  });
+}
+function nextYear(){
+  if(player.age===lastExamAge){player.result="end";player.note="最后一个报考季结束了。你把练习册收好，给自己留下了一张剧场的票。";return;}
+  player.age++;player.slots=2;player.applied=false;player.examRound=undefined;player.stageGains=undefined;
+}
+async function showApplicationDeferral(){
+  const lastChance=player.age===lastExamAge;
+  const dialogue=showDialogueScene(lastChance?"最后一份愿书":"今年先不报考","家中 · 餐桌","homeDinner");
+  if(lastChance){
+    if(!await writeDialogue(dialogue,[
+      "你把还没寄出的愿书拿到餐桌上，告诉妈妈：这一次，我决定不交了。",
+      "妈妈翻到募集要项划着线的那一页，问：你想清楚了吗？这一期过了，就没有下一次报考机会了。",
+      "你点点头，一时也说不出更多。她把两只杯子往中间挪了挪，给那份愿书让出位置：好。那今天先把饭吃完，明天想做什么，我们明天再聊。"
+    ]))return;
+    dialogueChoices(dialogue,["结束报考篇"],()=>transitionScene("收起愿书",()=>{
+      nextYear();
+      player.note="过了几天，千夏问你周末有没有空。你买了两张剧场票，把自己的那张夹进练习册。";
+      render();
+    })).classList.add("growth-controls");
+    return;
+  }
+  const openings=[
+    "妈妈收拾餐桌时，看见那张愿书还夹在你的练习册里。几天前你说要填，她一直没有替你把它收走。",
+    "你把用来填愿书的笔帽扣回去，把报名日期从日历上划掉。妈妈在对面看见了，等你自己把本子转过去。",
+    "你以前会在愿书旁贴一张便签提醒自己。这一次，便签写好了，你犹豫了很久，还是拿着它去找妈妈。"
+  ];
+  if(!await writeDialogue(dialogue,[
+    openings[player.age-15],
+    `${player.name}：今年我先不寄了。`,
+    "妈妈停下手里的事，问你：那这一年，你想用来做什么？"
+  ]))return;
+  const reasons=[
+    ["再把基本功练稳",`${player.name}：我还想把常卡住的几个地方练顺。\n妈妈问你能不能指给她看。你翻了两页，找到了那几个反复擦掉又写回去的记号。`,"新一年的练习从那几处记号开始。你翻开本子，先挑一项最想练稳的。"],
+    ["先理清课业和生活安排","你把学校的安排和练习时间并排写在一张纸上。妈妈指了指重叠的那一块：先看看能腾出哪一天，别把每个晚上都填满。","新学年，课表终于有了几处能安心练习的空档。你在其中挑了两段时间。"]
+  ];
+  dialogueChoices(dialogue,reasons.map(reason=>reason[0]),async index=>{
+    const [,reply,nextNote]=reasons[index];
+    if(await writeDialogue(dialogue,[reply,"你翻到日历的新一页，把下一年的报考时间先留了一个记号。"])){
+      dialogueChoices(dialogue,["继续备考"],()=>transitionScene("进入新一年的备考",()=>{
+        nextYear();
+        player.note=nextNote;
+        render();
+      },true)).classList.add("growth-controls");
+    }
+  });
+}
+function beginApplicationPreparation(){
+  player.phase=2;
+  player.slots=1;
+  player.performanceResult=false;
+  player.gains=undefined;
+  player.stageGains=undefined;
+  transitionScene("回家商量报考",()=>showApplicationTalk(false));
+}
+game.addEventListener("click",event=>{
+  const button=event.target.closest("button");
+  if(!button||!player||sceneReveal)return;
+  const p=player;
+  let loading;
+  let practiceChange;
+  if(button.matches("[data-restart]")){
+    transitionScene("返回建角",()=>{player=undefined;create();});
+    return;
+  }
+  if(button.matches("[data-after-performance]") && p.performanceResult){
+    beginApplicationPreparation();
+    return;
+  }else if(button.matches("[data-action]") && p.slots && p.pendingActivity===undefined && p.completedActivity===undefined){
+    const activity=Number(button.dataset.action);
+    if(!trainingScenes[activity])return;
+    p.pendingActivity=activity;
+    p.gains=undefined;
+    p.didExtraPractice=false;
+    loading=activities[activity][0];
+  }else if(button.matches("[data-practice]") && p.pendingActivity!==undefined && p.slots){
+    const activity=p.pendingActivity;
+    const gain=activities[activity][1];
+    p.practiceCounts??=[];
+    const count=p.practiceCounts[activity]??0;
+    const {note}=practiceStory(activity,count);
+    if(trainingScenes[activity][3]==="dance")void playStageSound("steps");
+    p.practiceCounts[activity]=count+1;
+    p.pendingActivity=undefined;
+    p.completedActivity=activity;
+    recordPracticeGains(trainingGain(gain,p.dream));
+    practiceChange=p.gains;
+    p.slots--;p.note=note;
+  }else if(button.matches("[data-extra-practice]") && p.completedActivity!==undefined && !p.didExtraPractice){
+    const activity=p.completedActivity;
+    const gain=activities[activity][1];
+    const lead=gain.indexOf(Math.max(...gain));
+    const previous=p.gains;
+    const {extraResult}=practiceStory(activity,(p.practiceCounts[activity]??1)-1);
+    if(trainingScenes[activity][3]==="dance")void playStageSound("steps");
+    recordPracticeGains(labels.map((_,index)=>index===lead?extraPracticeGain:0));
+    practiceChange=p.gains;
+    p.gains=p.gains.map((value,index)=>value+previous[index]);
+    p.didExtraPractice=true;
+    p.note=extraResult;
+  }else if(button.matches("[data-training-menu]") && (p.pendingActivity!==undefined||p.completedActivity!==undefined)){
+    p.pendingActivity=undefined;
+    p.completedActivity=undefined;
+    p.gains=undefined;
+    p.note="";
+    loading=p.slots?"返回课程":"整理练习收获";
+  }else if(button.matches("[data-next]")){
+    if(p.slots)return;
+    p.gains=undefined;
+    if(p.phase===1){
+      if(p.campusFestivalAccepted)transitionScene("前往校园礼堂",firstStage,true);
+      else beginApplicationPreparation();
+      return;
+    }
+    if(p.phase===0){
+      p.completedActivity=undefined;
+      p.phase=1;p.slots=2;
+      p.stageGains=undefined;
+      transitionScene("来到学校",showSchoolInvitation,true);
+      return;
+    }
+    else{
+      transitionScene("和家人谈谈",showApplicationDeferral);
+      return;
+    }
+  }else if(button.matches("[data-apply]") && p.phase===2 && !p.slots && !p.applied){
+    if(!qualifiesForAdmission(p))return;
+    p.applied=true;
+    p.gains=undefined;
+    transitionScene("寄出愿书",()=>showApplicationTalk(true));
+    return;
+  }else if(button.matches("[data-exam]") && p.applied && !p.slots && p.examRound===undefined){
+    if(!qualifiesForAdmission(p))return;
+    p.gains=undefined;
+    p.examRound=0;
+    p.note=examOpening(0);
+    loading="前往考场";
+
+  }else if(button.matches("[data-round]") && p.examRound!==undefined && !p.result){
+    takeExamRound();
+    return;
+  }else return;
+  if(loading)transitionScene(loading,render);
+  else render({practiceChange});
+});
+const curtain=document.getElementById("curtain");
+const openButton=document.getElementById("open");
+function openCurtain(){
+  if(curtain.classList.contains("open"))return;
+  syncBackgroundMusic();
+  void playStageSound("curtain");
+  curtain.classList.remove("dragging");curtain.classList.add("open");curtain.inert=true;
+  curtain.classList.remove("drag-ready","rebounding");
+  curtain.style.removeProperty("--drag-pull");
+  document.getElementById("main").inert=false;create();game.querySelector("input").focus();
+  setTimeout(()=>{curtain.hidden=true;curtain.style.display="none";},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1300);
+}
+openButton.addEventListener("click",openCurtain);
+let drag;
+curtain.addEventListener("pointerdown",event=>{
+  if(drag||event.target.closest("button")||!event.isPrimary||event.button!==0)return;
+  drag={id:event.pointerId,start:event.clientX,direction:event.clientX<innerWidth/2?-1:1};
+  curtain.classList.remove("rebounding");
+  curtain.setPointerCapture(event.pointerId);curtain.classList.add("dragging");
+});
+const dragThreshold=()=>Math.min(120,innerWidth*.19);
+curtain.addEventListener("pointermove",event=>{
+  if(drag?.id!==event.pointerId)return;
+  const distance=Math.max(0,(event.clientX-drag.start)*drag.direction);
+  curtain.style.setProperty("--drag-pull",Math.min(80,distance/innerWidth*200)+"%");
+  curtain.classList.toggle("drag-ready",distance>=dragThreshold());
+});
+function finishDrag(event){
+  if(drag?.id!==event.pointerId)return;
+  const dragged=event.type==="pointerup"&&(event.clientX-drag.start)*drag.direction>=dragThreshold();
+  drag=undefined;
+  if(dragged){
+    openCurtain();
+  }else{
+    curtain.classList.remove("dragging","drag-ready");
+    curtain.classList.add("rebounding");
+    curtain.style.removeProperty("--drag-pull");
+  }
+}
+curtain.addEventListener("pointerup",finishDrag);
+curtain.addEventListener("pointercancel",finishDrag);
+curtain.addEventListener("lostpointercapture",finishDrag);
+</script>
+</body></html>
